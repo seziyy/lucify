@@ -12,7 +12,7 @@ You are building the website of **Lucify**, a two-person workshop by Hale and Ö
 4. Give every project its own page at `/projeler/<id>`, and English pages under `/en`. Set `lang`, title, description and a share image for each page.
 5. Finish with the checklist in section 10.
 
-**Never invent facts.** Values in [brackets] are missing. Keep them visible, list them for Hale, and don't fill them in yourself. No made-up metrics, testimonials, logos, awards or biographies.
+**Never invent facts.** A missing value is left out of the data and the site shows no field for it. Never print a bracketed placeholder, and don't fill the value in yourself. No made-up metrics, testimonials, logos, awards or biographies.
 
 ## 2. Look
 
@@ -76,7 +76,7 @@ Near-black, calm, drawn in thin lines. The direction is datavar.xyz: take its pr
 
 One template for all projects, in this order: name and links, 3D figure, screenshot, problem, what was built, who did what, stack, contract (if there is one), result, link to the next project.
 
-Show a link only when it exists. Never show a dead or disabled button. While a URL is missing, print `[GitHub url]` as plain text. Before launch, fill in or remove every one.
+Show a link only when it exists. Never show a dead or disabled button. If information is missing, the field is not shown: no label, empty line or placeholder. It appears by itself once the value is added.
 
 ## 5. 3D figures
 
@@ -255,7 +255,7 @@ Rules for a new figure:
 | Photo | [photo] | [photo] |
 | Links | GitHub: https://github.com/seziyy | GitHub: https://github.com/buraksal52<br>LinkedIn: https://www.linkedin.com/in/brksal<br>Medium: https://medium.com/@brk52siz<br>X: https://x.com/burak_shal |
 
-Lucify email: [email]. Ask Ömer before launch whether his LinkedIn, Medium and X links should be on the site.
+Lucify email: not set yet (the contact block hides the address and the copy button until `EMAIL` is filled in). Ask Ömer before launch whether his LinkedIn, Medium and X links should be on the site.
 
 ## 9. Interface copy
 
@@ -283,40 +283,27 @@ Turkish is the default, and the switch changes every word. Write plain, spoken T
 | `board` | Her blok bir proje | Each block is a project |
 | `boardFoot` | Bloğa basınca proje açılıyor · Sürükleyince dönüyor | Press a block to open it · Drag to turn |
 | `drag` | Sürükleyince dönüyor | Drag to turn |
-| `confirm` | [onayla] | [confirm] |
-| `status` | [durum] | [status] |
-| `year` | [yıl] | [year] |
 | `shot` | Ekran görüntüsü | Screenshot |
 | `opens` | , yeni sekmede açılır | , opens in a new tab |
 | `whyA` | Biz. | About us. |
 | `whyB` | İki ayrı ışık, bir atölye. | Two lights, one workshop. |
 | `why` | “Luc” ışık demek. İkimiz ayrı ayrı da üretiyoruz, birlikte de. Lucify bu işlerin buluştuğu yer. | “Luc” means light. We make things separately and we make things together. Lucify is where that work meets. |
-| `whyTodo` | [Lucify’ı neden başlattınız? Bir iki cümle.] | [Why did you start Lucify? One or two sentences.] |
-| `photo` | [Fotoğraf] | [Photo] |
 | `bioH` | Full-stack Web3 geliştiricisiyim. Üniversitenin ikinci yılından beri geliştiriyorum, mühendislik buluşmaları da düzenliyorum. | I’m a full-stack Web3 developer. I’ve been building since my second year of university, and I organize engineering meetups. |
-| `bioO` | [Ömer’in kendi ağzından iki üç cümle.] | [Two or three sentences in Ömer’s own words.] |
 | `works` | Ne üzerine çalışıyor: | Works on: |
 | `worksH` | Web3 uygulamaları, baştan sona | Web3 applications, end to end |
 | `worksO` | spam MEV izleme, arayüz ölçümü, fizik simülasyonu | spam MEV monitoring, UI measurement, physics simulation |
 | `cA` | Yazın. | Write to us. |
 | `cB` | Birlikte bir şey yapalım. | Let’s make something. |
 | `cText` | Bir proje, bir hackathon ya da bir iş için bize yazabilirsiniz. | For a project, a hackathon or a job, send us a message. |
-| `mail` | [e-posta] | [email] |
 | `copy` | Adresi kopyala | Copy address |
 | `copied` | Kopyalandı | Copied |
 | `copyFail` | Kopyalanamadı, adresi seçin | Could not copy, select it |
 | `back` | Bütün projeler | All projects |
 | `problem` | Sorun | The problem |
-| `problemT` | [Bu proje hangi sorunu çözüyor? İki üç cümle.] | [Which problem does this project solve? Two or three sentences.] |
 | `built` | Ne yaptık | What we built |
-| `builtT` | [Neler yapıldı? Üç madde yeter.] | [What was built? Three points are enough.] |
-| `who` | Kim ne yaptı | Who did what |
-| `whoH` | [Hale’nin yaptığı kısımlar] | [The parts Hale made] |
-| `whoO` | [Ömer’in yaptığı kısımlar] | [The parts Ömer made] |
 | `tech` | Stack | Stack |
 | `contract` | Contract | Contract |
 | `result` | Sonuç | Result |
-| `resultT` | [Proje şimdi ne durumda, ne sonuç verdi?] | [Where is the project now, and what came of it?] |
 | `next` | Sıradaki proje | Next project |
 
 ## 10. Done when
@@ -329,4 +316,4 @@ Turkish is the default, and the switch changes every word. Write plain, spoken T
 - [ ] Figures stop off screen, with the stop button, and with reduced motion.
 - [ ] İ ı ğ ş ç ö ü look right in every weight.
 - [ ] No dead links or disabled buttons, and no console errors.
-- [ ] You gave Hale a list of every [bracketed] value that is still missing.
+- [ ] You gave Hale a list of every field hidden because its value is missing.

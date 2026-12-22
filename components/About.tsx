@@ -1,4 +1,4 @@
-import { PERSONAL, PHOTO } from "@/lib/data";
+import { PERSONAL, PHOTO, WHY_LUCIFY } from "@/lib/data";
 import { T, type Dict } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 import FigureCanvas from "./FigureCanvas";
@@ -10,13 +10,16 @@ function Person({ who, lang }: { who: "hale" | "omer"; lang: Lang }) {
   return (
     <article className="person">
       <FigureCanvas fig={h ? "chain" : "net"} seed={h ? 0 : 1} />
-      <div className="info">
-        <div className="face">
-          {PHOTO[who] ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={PHOTO[who]} alt={t[who]} /> : t.photo}
-        </div>
+      <div className={"info" + (PHOTO[who] ? "" : " nophoto")}>
+        {PHOTO[who] && (
+          <div className="face">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={PHOTO[who]} alt={t[who]} />
+          </div>
+        )}
         <div className="t">
           <h3><Cube by={who} />{t[who]}</h3>
-          <p>{h ? t.bioH : <span className="mut">{t.bioO}</span>}</p>
+          <p>{h ? t.roleH : t.roleO}</p>
           <p><span className="mut">{t.works}</span>{h ? t.worksH : t.worksO}</p>
           <div className="links-p">
             {PERSONAL[who].map((x) => (
@@ -35,7 +38,7 @@ export default function About({ lang }: { lang: Lang }) {
     <section className="w" id="biz">
       <div className="why">
         <h2><span>{t.whyA}</span><span className="mut">{t.whyB}</span></h2>
-        <p>{t.why} <span className="mut">{t.whyTodo}</span></p>
+        <p>{t.why}{WHY_LUCIFY && ` ${WHY_LUCIFY[lang]}`}</p>
       </div>
       <div className="people">
         <Person who="hale" lang={lang} />

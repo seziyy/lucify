@@ -19,15 +19,12 @@ export function Cube({ by }: { by: string }) {
 }
 
 /** The author mark: a colored block, and always the name beside it. */
-export function AuthorTag({ by, confirm, lang }: { by: "hale" | "omer" | "both"; confirm?: boolean; lang: Lang }) {
+export function AuthorTag({ by, lang }: { by: "hale" | "omer" | "both"; lang: Lang }) {
   const t: Dict = T[lang];
   return (
     <span className="by">
       <Cube by={by} />
-      <span>
-        {t[by]}
-        {confirm && <> <span className="mut">{t.confirm}</span></>}
-      </span>
+      <span>{t[by]}</span>
     </span>
   );
 }
@@ -55,21 +52,17 @@ export function ExtLink({ href, children, hint }: { href: string; children: Reac
 
 const LINK_NAMES = { demo: "Demo", github: "GitHub", contract: "Contract", video: "Video" } as const;
 
-/** Show a link only when it exists. A missing URL is plain text, never a button. */
+/** Show a link only when it exists. Nothing is shown for a missing URL. */
 export function ProjectLinks({ p, lang }: { p: Project; lang: Lang }) {
   const t: Dict = T[lang];
   const k = p.links || {};
-  const keys = (Object.keys(LINK_NAMES) as (keyof typeof LINK_NAMES)[]).filter((x) => k[x]);
+  const keys = (Object.keys(LINK_NAMES) as (keyof typeof LINK_NAMES)[]).filter((x) => isUrl(k[x]));
   if (!keys.length) return null;
   return (
     <div className="links-p">
-      {keys.map((x) =>
-        isUrl(k[x]) ? (
-          <ExtLink key={x} href={k[x]!} hint={`: ${p.name}${t.opens}`}>{LINK_NAMES[x]}</ExtLink>
-        ) : (
-          <span key={x} className="todo">[{LINK_NAMES[x]} url]</span>
-        ),
-      )}
+      {keys.map((x) => (
+        <ExtLink key={x} href={k[x]!} hint={`: ${p.name}${t.opens}`}>{LINK_NAMES[x]}</ExtLink>
+      ))}
     </div>
   );
 }

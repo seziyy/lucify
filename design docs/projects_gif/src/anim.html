@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(SpaceGrotesk-Variable.ttf);font-weight:300 700}
+@font-face{font-family:PM;src:url(IBMPlexMono-Regular.ttf)}
+:root{--paper:#F8F5EC;--ink:#181818;--lime:#C5F54A;--purple:#836EF9;--mon:#200052}
+*{box-sizing:border-box;margin:0}
+body{width:960px;height:540px;background:var(--paper);font-family:SG,sans-serif;color:var(--ink);overflow:hidden;position:relative}
+.abs{position:absolute}
+.box{border:3px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.mono{font-family:PM,monospace}
+h1{font-size:30px;letter-spacing:-.5px}
+#url{left:30px;top:78px;width:700px;height:50px;display:flex;align-items:center;padding:0 16px;font-size:20px}
+#btn{left:750px;top:78px;width:180px;height:50px;background:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.card{top:146px;width:290px;height:272px;padding:12px;transition:none}
+.card h3{font-size:15px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.num{background:var(--ink);color:var(--paper);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.arrow{top:278px;font-size:30px;font-weight:700}
+.mock{border:2px solid var(--ink);height:196px;position:relative;background:#f1efe8;overflow:hidden}
+.mock .bar{height:18px;background:var(--ink)}
+.chip{display:inline-block;border:2px solid var(--ink);padding:1px 7px;font-size:12px;font-weight:700;font-family:PM}
+.pass,.cell.pass{background:var(--lime)}.issue,.cell.issue{background:#ff8a7a}.unk,.cell.unk{background:#e6e2d3}.obs,.cell.obs{background:#7fe3ea}
+.log{font-size:12px;line-height:20px;white-space:nowrap}
+.mod{margin-bottom:9px}
+.mod b{font-size:14px}
+.cells{display:flex;gap:4px;margin-top:4px}
+.cell{width:19px;height:19px;border:2px solid var(--ink);background:#fff}
+#mon{width:74px;height:80px}
+#bubble{padding:8px 12px;font-size:15px;font-weight:700;background:var(--paper);width:290px}
+#foot{left:0;bottom:0;width:960px;height:44px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;gap:34px;font-size:15px;font-weight:500}
+#foot i{font-style:normal;color:var(--lime)}
+</style></head><body>
+<div class="abs" style="left:30px;top:22px;display:flex;align-items:center;gap:12px"><img src="mon-front.svg" width="44" height="44"><h1>Demonstra <span style="font-weight:400;font-size:19px;letter-spacing:0">— an evidence-driven dApp inspector for Monad</span></h1></div>
+<div id="url" class="abs box mono"><span id="urltxt"></span><span id="caret">▌</span></div>
+<div id="btn" class="abs box">Inspect ▸</div>
+
+<div id="c1" class="abs card box" style="left:30px"><h3><span class="num">1</span>Sandboxed browser</h3>
+ <div class="mock"><div class="bar"></div>
+  <div class="abs" style="left:12px;top:30px;width:120px;height:12px;background:#cfcabb"></div>
+  <div class="abs" style="left:12px;top:50px;width:170px;height:12px;background:#cfcabb"></div>
+  <div id="cbtn" class="abs box" style="left:12px;top:80px;width:110px;height:30px;box-shadow:3px 3px 0 var(--ink);background:var(--purple);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center">Connect</div>
+  <div id="wallet" class="abs box" style="left:60px;top:42px;width:200px;height:118px;padding:8px;font-size:12px;box-shadow:3px 3px 0 var(--ink);display:none">
+   <b>Synthetic wallet</b><div class="mono" style="font-size:11px;margin:3px 0">no keys · no funds</div>
+   <div class="mono" style="font-size:11px">eth_requestAccounts <span class="chip pass" style="font-size:10px">OK</span></div>
+   <div class="mono" style="font-size:11px;margin-top:4px">eth_sendTransaction <span id="rej" class="chip issue" style="font-size:10px;display:none">REJECTED</span></div>
+  </div>
+  <svg id="cur" class="abs" width="22" height="22" viewBox="0 0 22 22" style="left:0;top:0"><path d="M2 2 L2 17 L6 13 L9 20 L12 19 L9 12 L15 12Z" fill="#181818" stroke="#fff" stroke-width="1.5"/></svg>
+ </div>
+ <div class="mono" style="font-size:11px;margin-top:8px">+ wrong network · rejected · delayed</div>
+</div>
+<div class="abs arrow" style="left:322px">→</div>
+
+<div id="c2" class="abs card box" style="left:335px"><h3><span class="num">2</span>Evidence recorded</h3>
+ <div id="logs" class="log mono"></div>
+</div>
+<div class="abs arrow" style="left:627px">→</div>
+
+<div id="c3" class="abs card box" style="left:640px"><h3><span class="num">3</span>Deterministic rules · 27 checks</h3>
+ <div class="mod"><b>Web2 Readiness</b> <span class="mono" style="font-size:12px">9</span><div class="cells" data-n="9"></div></div>
+ <div class="mod"><b>RPC Efficiency</b> <span class="mono" style="font-size:12px">8</span><div class="cells" data-n="8"></div></div>
+ <div class="mod"><b>Monad Intelligence</b> <span class="mono" style="font-size:12px">10</span><div class="cells" data-n="10" style="gap:3px"></div></div>
+ <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px"><span class="chip pass">PASS</span><span class="chip issue">ISSUE</span><span class="chip obs">OBSERVATION</span><span class="chip unk">UNKNOWN</span></div>
+</div>
+
+<div id="report" class="abs box" style="left:30px;top:458px;width:560px;height:0;display:none"></div>
+<div id="bubble" class="abs box" style="left:560px;top:432px;display:none;box-shadow:4px 4px 0 var(--ink)"></div>
+<img id="mon" class="abs" src="mon-front.svg" style="left:868px;top:424px;display:none">
+<div class="abs mono" style="left:30px;top:446px;font-size:12px;opacity:.7">Illustrative example, not a real report</div>
+<div id="foot" class="abs"><span>No runtime LLM</span><span><i>●</i> Every issue links to evidence</span><span>Never signs or sends</span><span>Missing evidence ≠ PASS</span></div>
+<script>
+const URL_TXT="https://your-dapp.xyz";
+document.querySelectorAll('.cells').forEach(c=>{for(let i=0;i<+c.dataset.n;i++){const d=document.createElement('div');d.className='cell';c.appendChild(d)}});
+const cells=[...document.querySelectorAll('.cell')];
+// illustrative state pattern (deterministic)
+const pat="pass,issue,pass,unk,obs,pass,issue,pass,pass, pass,issue,pass,pass,unk,pass,obs,pass, obs,pass,pass,unk,pass,obs,pass,pass,pass,unk".replace(/ /g,'').split(',');
+const LOGS=["DOM  state captured","wallet  eth_requestAccounts","wallet  eth_sendTransaction ✗","rpc  eth_call ×3 (duplicate)","rpc  eth_blockNumber 410ms","shot  screenshot #4","shot  wrong-network banner?","scn  delayed read: no spinner"];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,t)=>a+(b-a)*t;
+function render(t){
+ const $=id=>document.getElementById(id);
+ // url typing 0-2.0
+ const n=Math.floor(clamp(t/2.0)*URL_TXT.length);
+ $('urltxt').textContent=URL_TXT.slice(0,n);
+ $('caret').style.visibility=(Math.floor(t*3)%2==0&&t<2.4)?'visible':'hidden';
+ // button press 2.2-2.6
+ const pr=t>2.2&&t<2.5;
+ $('btn').style.transform=pr?'translate(4px,4px)':'';$('btn').style.boxShadow=pr?'1px 1px 0 #181818':'';
+ // card activation highlight
+ const act=t<2.6?0:t<5.2?1:t<7.2?2:3;
+ ['c1','c2','c3'].forEach((id,i)=>{const on=act===i+1;$(id).style.background=on?'#fff':'#f3f0e6';$(id).style.opacity=(t<2.6)?.55:(act>=i+1?1:.55);$(id).style.transform=on?'translate(-2px,-2px)':'';$(id).style.boxShadow=on?'8px 8px 0 #836EF9':'5px 5px 0 #181818'});
+ // cursor in card1: 2.8-5.2
+ const cur=$('cur'),cb=$('cbtn'),w=$('wallet');
+ let cx=180,cy=170;
+ if(t>=2.6){const p=ease(clamp((t-2.8)/0.9));cx=lerp(180,60,p);cy=lerp(170,95,p)}
+ cur.style.left=cx+'px';cur.style.top=cy+'px';cur.style.display=t<2.6?'none':'block';
+ cb.style.transform=(t>3.7&&t<3.9)?'translate(2px,2px)':'';
+ w.style.display=(t>=3.9&&t<5.4)?'block':'none';
+ if(t>=3.9){let p=ease(clamp((t-4.4)/0.5));cur.style.left=lerp(60,150,p)+'px';cur.style.top=lerp(95,125,p)+'px'}
+ $('rej').style.display=t>4.7?'inline-block':'none';
+ // logs 5.0 -> 7.2 (0.28 each)
+ const k=clamp(Math.floor((t-5.0)/0.28)+1,0,LOGS.length);
+ $('logs').innerHTML=(t<2.6?[]:LOGS.slice(0,k)).map(l=>'<div>▸ '+l+'</div>').join('');
+ // cells 7.2 -> 10.0
+ const m=clamp(Math.floor((t-7.2)/0.1)+1,0,27);
+ cells.forEach((c,i)=>{const s=(i<m)?pat[i]:'';c.className='cell'+(s?' '+s:'')});
+ // mon + bubble from 10.0
+ const mon=$('mon'),b=$('bubble');
+ const show=t>=10.2;
+ mon.style.display=b.style.display=show?'block':'none';
+ if(show){mon.style.transform=`translateY(${Math.sin((t-10.2)*6)*-4}px)`;b.innerHTML='Every issue points to evidence I observed.'}
+}
+window.render=render;render(0);
+</script></body></html>

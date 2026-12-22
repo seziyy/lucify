@@ -10,7 +10,6 @@ import type { ReactNode } from "react";
 const Row = ({ h, children }: { h: string; children: ReactNode }) => (
   <section className="r"><h2>{h}</h2><div className="c">{children}</div></section>
 );
-const Todo = ({ children }: { children: ReactNode }) => <p className="mut">{children}</p>;
 const List = ({ items, className }: { items: string[]; className?: string }) => (
   <ul className={className}>{items.map((x) => <li key={x}>{x}</li>)}</ul>
 );
@@ -26,8 +25,8 @@ export default function ProjectDetail({ p, lang }: { p: Project; lang: Lang }) {
         <h1>{p.name}</h1>
         <p className="lead">{p.text[lang]}</p>
         <div className="facts">
-          <AuthorTag by={p.by} confirm={p.confirm} lang={lang} />
-          <span>{p.year || t.year}</span>
+          <AuthorTag by={p.by} lang={lang} />
+          {p.year && <span>{p.year}</span>}
         </div>
         <ProjectLinks p={p} lang={lang} />
       </div>
@@ -35,24 +34,18 @@ export default function ProjectDetail({ p, lang }: { p: Project; lang: Lang }) {
         <FigureCanvas fig={p.fig} by={p.by} />
         <div className="foot"><span>{p.note ? p.note[lang].join(". ") : p.name}</span><MotionToggle stop={t.stop} play={t.play} /></div>
       </div>
-      <div className="shot">
-        {p.shot
-          /* eslint-disable-next-line @next/next/no-img-element */
-          ? <img src={p.shot} alt={`${t.shot}: ${p.name}`} />
-          : `[${t.shot}: ${p.name}]`}
-      </div>
+      {p.shot && (
+        <div className="shot">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.shot} alt={`${t.shot}: ${p.name}`} />
+        </div>
+      )}
       <div className="rows">
-        <Row h={t.problem}>{p.problem ? <p>{p.problem[lang]}</p> : <Todo>{t.problemT}</Todo>}</Row>
-        <Row h={t.built}>{p.built ? <List items={p.built[lang]} /> : <Todo>{t.builtT}</Todo>}</Row>
-        <Row h={t.who}>
-          <ul>
-            {p.by !== "omer" && <li><AuthorTag by="hale" lang={lang} /><Todo>{t.whoH}</Todo></li>}
-            {p.by !== "hale" && <li><AuthorTag by="omer" lang={lang} /><Todo>{t.whoO}</Todo></li>}
-          </ul>
-        </Row>
-        <Row h={t.tech}><List items={p.stack} className="mono" /></Row>
+        {p.problem && <Row h={t.problem}><p>{p.problem[lang]}</p></Row>}
+        {p.built && <Row h={t.built}><List items={p.built[lang]} /></Row>}
+        {!!p.stack?.length && <Row h={t.tech}><List items={p.stack} className="mono" /></Row>}
         {p.contract && <Row h={t.contract}><p className="mono">{p.contract}</p></Row>}
-        <Row h={t.result}>{p.status ? <p>{p.status[lang]}.</p> : <Todo>{t.resultT}</Todo>}</Row>
+        {p.status && <Row h={t.result}><p>{p.status[lang]}.</p></Row>}
       </div>
       <Link className="next" href={projectHref(lang, n.id)}>
         <span className="info">

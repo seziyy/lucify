@@ -12,29 +12,33 @@ export interface Project {
   id: string;
   name: string;
   by: Author;
-  /** Hale has not yet confirmed the author. Shows "[onayla]" beside the name. */
-  confirm?: boolean;
   featured?: boolean;
   /** First place at a hackathon: the panel gets a crown. */
   winner?: boolean;
   fig: FigName;
+  /** Animated preview under /public. When set, the cards show it instead of the 3D figure. */
+  gif?: string;
   text: L10n;
-  stack: string[];
-  /** Missing value: leave it out and the page prints "[durum]" / "[status]". */
+  /** Missing or empty: the stack is not shown. */
+  stack?: string[];
+  /** Missing value: leave it out and the page shows no status. */
   status?: L10n;
-  /** Missing value: leave it out and the page prints "[yıl]" / "[year]". */
+  /** Missing value: leave it out and the page shows no year. */
   year?: string;
+  /** Missing value: leave it out and no contract is shown. */
   contract?: string;
   /**
-   * A real URL shows a link. "[url]" prints a plain-text note, never a button.
-   * Leave a key out when the link does not exist.
+   * A real URL shows a link. Leave a key out when the link does not exist:
+   * no button and no note is shown. Leave `links` out when there are none.
    */
   links?: { demo?: string; github?: string; contract?: string; video?: string };
   /** Caption under the 3D figure on the project page. */
   note?: L10nList;
+  /** Missing: the "problem" row is hidden. */
   problem?: L10n;
+  /** Missing: the "what we built" row is hidden. */
   built?: L10nList;
-  /** Path under /public, e.g. "/shots/harta.png". */
+  /** Path under /public, e.g. "/shots/harta.png". Missing: no screenshot block is shown. */
   shot?: string;
 }
 

@@ -1,0 +1,256 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IN;src:url(Inter-Regular.otf);font-weight:400}
+@font-face{font-family:IN;src:url(Inter-SemiBold.otf);font-weight:600 700}
+@font-face{font-family:JB;src:url(JetBrainsMono-Regular.ttf);font-weight:400}
+@font-face{font-family:JB;src:url(JetBrainsMono-Bold.ttf);font-weight:700}
+:root{--bg:#F8F2E8;--surf:#FFFCF7;--ink:#121210;--dark:#1E1D1A;--dark2:#2A2926;--muted:#68625A;--bd:#D8CFC1;--tile:#F4EEE3;
+--ok:#197A55;--okbg:#E1F0E8;--warn:#A56815;--warnbg:#F6E9D0;--err:#B83A3A;--errbg:#F6E0DE;--lt:#D8D2C6;--mint:#7FD0A9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:960px;height:540px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:IN,sans-serif;position:relative}
+.a{position:absolute}.t{white-space:nowrap}
+.scene{position:absolute;left:0;top:0;width:960px;height:540px}
+.h1{font:700 28px/34px IN;letter-spacing:-.02em;white-space:nowrap}
+.sub{font:400 15px/22px IN;color:var(--muted);white-space:nowrap}
+.mono{font-family:JB,monospace}
+.panel{background:var(--surf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 14px 40px rgba(18,18,16,.07)}
+.dark{background:var(--dark);border-radius:14px;box-shadow:0 14px 40px rgba(18,18,16,.12)}
+.c{font:700 11px JB,monospace;padding:4px 9px;border:1.5px solid var(--bd);border-radius:999px;white-space:nowrap;background:var(--surf)}
+.step{font:700 11px JB,monospace;padding:5px 11px;border:1.5px solid var(--bd);border-radius:999px;white-space:nowrap}
+.tile{background:var(--tile);border:1px solid var(--bd);border-radius:10px;width:198px;height:62px}
+.tile .l{position:absolute;left:12px;top:8px;font:400 11px/14px IN;color:var(--muted)}
+.tile .v{position:absolute;left:12px;top:24px;font:600 13px/16px IN;width:176px}
+.row{width:880px;height:74px}
+.pill{width:120px;height:30px;border-radius:999px;font:700 12px/27px JB,monospace;text-align:center;border:1.5px solid}
+.chk{width:20px;height:20px;border-radius:50%;border:1.5px solid #55524B;font:700 12px/17px IN;text-align:center;color:transparent}
+.tk{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--bd);font:700 11px/15px IN;text-align:center;color:transparent;background:#fff}
+.dot{width:9px;height:9px;border-radius:50%}
+.trk{height:8px;border-radius:4px;background:#E6DFD2}
+.fill{height:100%;border-radius:4px}
+</style></head><body>
+
+<!-- header -->
+<div class="a" style="left:0;top:0;width:960px;height:56px;border-bottom:1px solid var(--bd)"></div>
+<img class="a" src="abc-logo.png" style="left:40px;top:15px;height:26px;width:auto">
+<div id="steps"></div>
+
+<!-- ============ S1 · Design ============ -->
+<div class="scene" data-s="0" data-d="0.01" data-dy="0" data-e="3.25">
+  <div class="a h1" data-s="0.1" data-d="0.4" style="left:40px;top:70px">Describe what you want to test</div>
+  <div class="a sub" data-s="0.2" data-d="0.4" style="left:40px;top:110px">The Designer Agent drafts the experiment. The product owner approves it.</div>
+
+  <div class="a dark" data-s="0.3" data-d="0.4" style="left:40px;top:150px;width:410px;height:330px"></div>
+  <div class="a t" data-s="0.4" data-d="0.3" style="left:62px;top:168px;font:600 13px IN;color:#A8A398">Designer Agent workspace</div>
+  <div class="a c" data-s="0.4" data-d="0.3" style="left:346px;top:164px;background:transparent;border-color:#55524B;color:var(--lt)">Arc Testnet</div>
+  <div class="a" data-s="0.4" data-d="0.3" style="left:62px;top:196px;width:366px;height:1px;background:#3A3833"></div>
+  <div class="a" data-s="0.45" data-d="0.3" style="left:62px;top:210px;width:366px;height:66px;background:var(--dark2);border-radius:10px"></div>
+  <div class="a" id="typ" style="left:76px;top:220px;width:340px;font:400 14px/21px IN;color:var(--lt)"></div>
+
+  <div class="a chk" data-act="1.8" style="left:62px;top:296px"></div><div class="a t" data-s="1.8" data-d="0.25" style="left:94px;top:297px;font:400 14px/20px IN;color:var(--lt)">Hypothesis generated</div>
+  <div class="a chk" data-act="2.05" style="left:62px;top:330px"></div><div class="a t" data-s="2.05" data-d="0.25" style="left:94px;top:331px;font:400 14px/20px IN;color:var(--lt)">Primary metric selected</div>
+  <div class="a chk" data-act="2.3" style="left:62px;top:364px"></div><div class="a t" data-s="2.3" data-d="0.25" style="left:94px;top:365px;font:400 14px/20px IN;color:var(--lt)">Response target proposed</div>
+  <div class="a chk" data-act="2.55" style="left:62px;top:398px"></div><div class="a t" data-s="2.55" data-d="0.25" style="left:94px;top:399px;font:400 14px/20px IN;color:var(--lt)">Reward policy prepared</div>
+  <div class="a t mono" data-s="2.8" data-d="0.3" style="left:62px;top:446px;font-size:11px;color:#A8A398">agent → typed tool → service → database</div>
+
+  <div class="a panel" data-s="1.7" data-d="0.4" style="left:474px;top:150px;width:446px;height:330px"></div>
+  <div class="a t" data-s="1.8" data-d="0.3" style="left:496px;top:166px;font:700 16px/22px IN">Experiment draft</div>
+  <div class="a c" data-s="2.75" data-d="0.3" style="left:786px;top:164px;border-color:var(--ok);color:var(--ok);background:var(--okbg)">owner approved ✓</div>
+  <div class="a tile" data-s="2.0" data-d="0.3" style="left:496px;top:202px"><div class="l">Question</div><div class="v">Which screen makes the next step clearer?</div></div>
+  <div class="a tile" data-s="2.1" data-d="0.3" style="left:706px;top:202px"><div class="l">Primary metric</div><div class="v">Preference</div></div>
+  <div class="a tile" data-s="2.2" data-d="0.3" style="left:496px;top:274px"><div class="l">Target responses</div><div class="v">40</div></div>
+  <div class="a tile" data-s="2.3" data-d="0.3" style="left:706px;top:274px"><div class="l">Reward</div><div class="v">0.10 testnet USDC</div></div>
+  <div class="a t mono" data-s="2.45" data-d="0.3" style="left:496px;top:353px;font-size:11px;color:var(--muted)">RANDOM ASSIGNMENT · BACKEND-OWNED</div>
+  <div class="a" data-s="2.5" data-d="0.3" style="left:496px;top:376px;width:198px;height:84px;border:1.5px solid var(--ink);border-radius:10px;background:#fff"><div class="a" style="left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13px/26px IN;text-align:center">A</div><div class="a t" style="left:48px;top:11px;font:600 14px/16px IN">Screen A</div><div class="a t" style="left:48px;top:28px;font:400 12px/14px IN;color:var(--muted)">participants</div></div>
+  <div class="a" data-s="2.55" data-d="0.3" style="left:706px;top:376px;width:198px;height:84px;border:1.5px solid var(--ink);border-radius:10px;background:#fff"><div class="a" style="left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13px/26px IN;text-align:center">B</div><div class="a t" style="left:48px;top:11px;font:600 14px/16px IN">Screen B</div><div class="a t" style="left:48px;top:28px;font:400 12px/14px IN;color:var(--muted)">participants</div></div>
+  <div id="dots"></div>
+</div>
+
+<!-- ============ S2 · Verify ============ -->
+<div class="scene" data-s="3.5" data-d="0.01" data-dy="0" data-e="6.85">
+  <div class="a h1" data-s="3.6" data-d="0.4" style="left:40px;top:70px">Every response is checked before it is paid</div>
+  <div class="a sub" data-s="3.7" data-d="0.4" style="left:40px;top:110px">Signals are computed by code. The Quality Agent can explain them — it can’t invent them.</div>
+
+  <!-- row 1 -->
+  <div class="a panel row" data-s="3.8" data-d="0.3" style="left:40px;top:150px"></div>
+  <div class="a t mono" data-s="3.85" data-d="0.3" style="left:60px;top:164px;font-size:11px;color:var(--muted)">PARTICIPANT 1 · SCREEN B</div>
+  <div class="a t" data-s="3.9" data-d="0.3" style="left:60px;top:184px;font:400 14px/20px IN">“Screen B made the next step obvious.”</div>
+  <div class="a c" data-s="3.95" data-d="0.3" style="left:430px;top:162px">RESPONSE_DURATION · NORMAL</div>
+  <div class="a trk" data-s="4.05" data-d="0.2" style="left:430px;top:200px;width:280px"><div class="fill" data-bs="4.1" data-bd="0.6" data-w="241" style="background:var(--ok);width:0"></div></div>
+  <div class="a t mono" data-s="4.1" data-d="0.2" style="left:724px;top:194px;font:700 13px JB;color:var(--ok)"><span data-num="86" data-ns="4.1" data-nd="0.6">0</span></div>
+  <div class="a pill" data-s="4.7" data-d="0.25" data-dy="0" style="left:780px;top:172px;color:var(--ok);background:var(--okbg);border-color:var(--ok)">VALID</div>
+
+  <!-- row 2 -->
+  <div class="a panel row" data-s="4.6" data-d="0.3" style="left:40px;top:234px"></div>
+  <div class="a t mono" data-s="4.65" data-d="0.3" style="left:60px;top:248px;font-size:11px;color:var(--muted)">PARTICIPANT 2 · SCREEN A</div>
+  <div class="a t" data-s="4.7" data-d="0.3" style="left:60px;top:268px;font:400 14px/20px IN">“it is fine”</div>
+  <div class="a c" data-s="4.75" data-d="0.3" style="left:430px;top:246px;border-color:var(--warn);color:var(--warn);background:var(--warnbg)">LOW_EFFORT_FEEDBACK</div>
+  <div class="a trk" data-s="4.85" data-d="0.2" style="left:430px;top:284px;width:280px"><div class="fill" data-bs="4.9" data-bd="0.6" data-w="151" style="background:var(--warn);width:0"></div></div>
+  <div class="a t mono" data-s="4.9" data-d="0.2" style="left:724px;top:278px;font:700 13px JB;color:var(--warn)"><span data-num="54" data-ns="4.9" data-nd="0.6">0</span></div>
+  <div class="a pill" data-s="5.5" data-d="0.25" data-dy="0" style="left:780px;top:256px;color:var(--warn);background:var(--warnbg);border-color:var(--warn)">REVIEW</div>
+
+  <!-- row 3 -->
+  <div class="a panel row" data-s="5.4" data-d="0.3" style="left:40px;top:318px"></div>
+  <div class="a t mono" data-s="5.45" data-d="0.3" style="left:60px;top:332px;font-size:11px;color:var(--muted)">PARTICIPANT 3 · SCREEN B</div>
+  <div class="a t" data-s="5.5" data-d="0.3" style="left:60px;top:352px;font:400 14px/20px IN">“Screen B was clearer.”</div>
+  <div class="a c" data-s="5.55" data-d="0.3" style="left:430px;top:330px;border-color:var(--err);color:var(--err);background:var(--errbg)">DUPLICATE_WALLET</div>
+  <div class="a trk" data-s="5.65" data-d="0.2" style="left:430px;top:368px;width:280px"><div class="fill" id="r3f" data-bs="5.7" data-bd="0.5" data-w="218" style="background:var(--ok);width:0"></div></div>
+  <div class="a t mono" id="r3n" data-s="5.7" data-d="0.2" style="left:724px;top:362px;font:700 13px JB;color:var(--ok)"><span data-num="78" data-ns="5.7" data-nd="0.5">0</span></div>
+  <div class="a t mono" id="r3x" style="left:716px;top:364px;font:700 10px JB;color:var(--err);opacity:0">hard rule</div>
+  <div class="a pill" id="r3p" data-s="6.4" data-d="0.25" data-dy="0" style="left:780px;top:340px;color:var(--err);background:var(--errbg);border-color:var(--err)">REJECT</div>
+
+  <!-- legend -->
+  <div class="a t mono" data-s="5.2" data-d="0.3" style="left:40px;top:410px;font-size:11px;color:var(--muted)">SCORE BANDS</div>
+  <div class="a c" data-s="5.3" data-d="0.3" style="left:130px;top:405px;color:var(--ok)">70–100 VALID</div>
+  <div class="a c" data-s="5.4" data-d="0.3" style="left:262px;top:405px;color:var(--warn)">40–69 REVIEW</div>
+  <div class="a c" data-s="5.5" data-d="0.3" style="left:394px;top:405px;color:var(--err)">0–39 candidate REJECT</div>
+  <div class="a dark" data-s="6.2" data-d="0.35" style="left:40px;top:440px;width:880px;height:40px;border-radius:10px"></div>
+  <div class="a t" data-s="6.3" data-d="0.35" style="left:60px;top:450px;font:600 14px/20px IN;color:var(--bg)">Hard rules override the score and the agent’s recommendation.<span style="color:var(--mint);font-weight:400"> A duplicate wallet never reaches payment.</span></div>
+</div>
+
+<!-- ============ S3 · Reward ============ -->
+<div class="scene" data-s="7.1" data-d="0.01" data-dy="0" data-e="10.35">
+  <div class="a h1" data-s="7.2" data-d="0.4" style="left:40px;top:70px">Payment passes a deterministic gate</div>
+  <div class="a sub" data-s="7.3" data-d="0.4" style="left:40px;top:110px">The Reward Agent decides whether to call the tool. The payment service enforces the rules.</div>
+
+  <div class="a panel" data-s="7.4" data-d="0.35" style="left:40px;top:150px;width:400px;height:216px"></div>
+  <div class="a t" data-s="7.5" data-d="0.3" style="left:60px;top:164px;font:700 15px/20px IN">Eligibility checks</div>
+  <div class="a t mono" data-s="7.5" data-d="0.3" style="left:262px;top:167px;font-size:11px;color:var(--muted)">PARTICIPANT 1</div>
+  <div class="a tk" data-act="7.7" style="left:60px;top:196px"></div><div class="a t" data-s="7.6" data-d="0.3" style="left:88px;top:196px;font:400 13px/18px IN">response exists</div>
+  <div class="a tk" data-act="7.95" style="left:60px;top:222px"></div><div class="a t" data-s="7.6" data-d="0.3" style="left:88px;top:222px;font:400 13px/18px IN">quality status is <b class="mono" style="font-size:12px">VALID</b></div>
+  <div class="a tk" data-act="8.2" style="left:60px;top:248px"></div><div class="a t" data-s="7.6" data-d="0.3" style="left:88px;top:248px;font:400 13px/18px IN">not already rewarded</div>
+  <div class="a tk" data-act="8.45" style="left:60px;top:274px"></div><div class="a t" data-s="7.6" data-d="0.3" style="left:88px;top:274px;font:400 13px/18px IN">wallet address is valid</div>
+  <div class="a tk" data-act="8.7" style="left:60px;top:300px"></div><div class="a t" data-s="7.6" data-d="0.3" style="left:88px;top:300px;font:400 13px/18px IN">amount matches experiment policy</div>
+  <div class="a tk" data-act="8.95" style="left:60px;top:326px"></div><div class="a t" data-s="7.6" data-d="0.3" style="left:88px;top:326px;font:400 13px/18px IN">idempotency key unused</div>
+
+  <div class="a" data-s="9.3" data-d="0.35" style="left:40px;top:380px;width:400px;height:100px;border:1.5px solid var(--err);border-radius:14px;background:var(--errbg)"></div>
+  <div class="a t" data-s="9.4" data-d="0.3" style="left:60px;top:394px;font:700 14px/20px IN;color:var(--err)">✕ Participant 3 · REJECT</div>
+  <div class="a t" data-s="9.5" data-d="0.3" style="left:60px;top:420px;font:400 13px/18px IN">Quality status is not VALID → no payout request</div>
+  <div class="a t mono" data-s="9.6" data-d="0.3" style="left:60px;top:446px;font-size:11px;color:var(--err)">0.10 USDC kept out of payout</div>
+
+  <div class="a panel" data-s="7.5" data-d="0.35" style="left:470px;top:150px;width:450px;height:330px"></div>
+  <div class="a t" data-s="7.6" data-d="0.3" style="left:492px;top:166px;font:700 15px/20px IN">Arc Testnet settlement</div>
+  <div class="a c" data-s="7.7" data-d="0.3" style="left:492px;top:194px;color:var(--ok);border-color:var(--ok);background:var(--okbg)">request_usdc_reward(response_id)</div>
+  <div class="a" style="left:503px;top:244px;width:2px;height:132px;background:var(--bd)"></div>
+  <div class="a st" data-act="8.95" style="left:492px;top:234px"><div class="dot a" style="left:0;top:5px"></div><div class="a t mono" style="left:24px;top:0;font:700 12px/20px JB">PENDING</div></div>
+  <div class="a st" data-act="9.2" style="left:492px;top:266px"><div class="dot a" style="left:0;top:5px"></div><div class="a t mono" style="left:24px;top:0;font:700 12px/20px JB">APPROVED</div></div>
+  <div class="a st" data-act="9.45" style="left:492px;top:298px"><div class="dot a" style="left:0;top:5px"></div><div class="a t mono" style="left:24px;top:0;font:700 12px/20px JB">SUBMITTING</div></div>
+  <div class="a st" data-act="9.7" style="left:492px;top:330px"><div class="dot a" style="left:0;top:5px"></div><div class="a t mono" style="left:24px;top:0;font:700 12px/20px JB">SUBMITTED</div></div>
+  <div class="a st" data-act="9.95" style="left:492px;top:362px"><div class="dot a" style="left:0;top:5px"></div><div class="a t mono" style="left:24px;top:0;font:700 12px/20px JB">CONFIRMED</div></div>
+  <div class="a t" data-s="9.0" data-d="0.3" style="left:660px;top:238px;font:400 12px/16px IN;color:var(--muted)">hard failures stay visible,<br>never silently swallowed</div>
+  <div class="a" data-s="9.95" data-d="0.3" style="left:660px;top:322px;width:240px;height:94px;background:var(--okbg);border:1.5px solid var(--ok);border-radius:12px"></div>
+  <div class="a t" data-s="10.0" data-d="0.25" style="left:676px;top:334px;font:700 22px/26px IN;color:var(--ok)">0.10 USDC</div>
+  <div class="a t mono" data-s="10.0" data-d="0.25" style="left:676px;top:364px;font-size:11px;color:var(--muted)">TESTNET · ARC · tx 0x7f3a…c91e</div>
+  <div class="a c" data-s="10.05" data-d="0.25" style="left:676px;top:384px;border-color:var(--ok);color:var(--ok);padding:1px 8px">CONFIRMED</div>
+  <div class="a t mono" data-s="7.9" data-d="0.3" style="left:492px;top:432px;font-size:11px;color:var(--muted)">idempotent · the agent can’t change asset, network or amount</div>
+</div>
+
+<!-- ============ S4 · Analyze ============ -->
+<div class="scene" data-s="10.6" data-d="0.01" data-dy="0" data-e="13.15">
+  <div class="a h1" data-s="10.7" data-d="0.4" style="left:40px;top:70px">Numbers come from code, not the LLM</div>
+  <div class="a sub" data-s="10.8" data-d="0.4" style="left:40px;top:110px">AnalyticsService computes the result. The Analysis Agent explains it — and can’t overrule it.</div>
+
+  <div class="a panel" data-s="10.8" data-d="0.35" style="left:40px;top:150px;width:440px;height:330px"></div>
+  <div class="a t" data-s="10.9" data-d="0.3" style="left:62px;top:166px;font:700 15px/20px IN">AnalyticsService</div>
+  <div class="a c" data-s="10.9" data-d="0.3" style="left:330px;top:164px">deterministic · tested</div>
+  <div class="a t" data-s="11.0" data-d="0.3" style="left:62px;top:204px;font:600 13px/18px IN">Screen A <span style="color:var(--muted);font-weight:400">· 12 of 40 valid</span></div>
+  <div class="a trk" data-s="11.0" data-d="0.3" style="left:62px;top:228px;width:396px;height:16px"><div class="fill" data-bs="11.2" data-bd="0.7" data-w="119" style="background:#9A9184;width:0"></div></div>
+  <div class="a t mono" data-s="11.2" data-d="0.3" style="left:62px;top:204px;width:396px;text-align:right;font:700 13px JB"><span data-num="30" data-ns="11.2" data-nd="0.7">0</span>%</div>
+  <div class="a t" data-s="11.1" data-d="0.3" style="left:62px;top:260px;font:600 13px/18px IN">Screen B <span style="color:var(--muted);font-weight:400">· 24 of 40 valid</span></div>
+  <div class="a trk" data-s="11.1" data-d="0.3" style="left:62px;top:284px;width:396px;height:16px"><div class="fill" data-bs="11.3" data-bd="0.7" data-w="238" style="background:var(--ok);width:0"></div></div>
+  <div class="a t mono" data-s="11.3" data-d="0.3" style="left:62px;top:260px;width:396px;text-align:right;font:700 13px JB;color:var(--ok)"><span data-num="60" data-ns="11.3" data-nd="0.7">0</span>%</div>
+  <div class="a" data-s="11.8" data-d="0.3" style="left:62px;top:322px;width:396px;height:1px;background:var(--bd)"></div>
+  <div class="a t mono" data-s="11.9" data-d="0.25" style="left:62px;top:334px;font-size:12px">test    two-proportion z</div>
+  <div class="a t mono" data-s="12.05" data-d="0.25" style="left:62px;top:356px;font-size:12px">z = 2.70      p = 0.007</div>
+  <div class="a t mono" data-s="12.2" data-d="0.25" style="left:62px;top:378px;font-size:12px">Δ +30 pp      95% CI [+9, +51]</div>
+  <div class="a t mono" data-s="12.35" data-d="0.25" style="left:62px;top:406px;font-size:11px;color:var(--muted)">EVIDENCE STRENGTH</div>
+  <div class="a pill" data-s="12.5" data-d="0.25" data-dy="0" style="left:62px;top:430px;width:128px;color:var(--warn);background:var(--warnbg);border-color:var(--warn)">MODERATE</div>
+  <div class="a t" data-s="12.6" data-d="0.25" style="left:204px;top:436px;font:400 12px/16px IN;color:var(--muted)">significant, but modest sample</div>
+
+  <div class="a dark" data-s="11.2" data-d="0.35" style="left:504px;top:150px;width:416px;height:330px"></div>
+  <div class="a t" data-s="11.3" data-d="0.3" style="left:526px;top:166px;font:700 15px/20px IN;color:var(--bg)">Analysis Agent</div>
+  <div class="a c" data-s="11.3" data-d="0.3" style="left:788px;top:164px;background:transparent;border-color:#55524B;color:var(--lt)">explains only</div>
+  <div class="a" data-s="11.6" data-d="0.4" style="left:526px;top:202px;width:372px;height:112px;border-left:3px solid var(--mint);padding:2px 0 2px 16px;font:400 14.5px/21px IN;color:var(--lt)">“Screen B was preferred (60% vs 30%). The difference is statistically significant, but the sample is modest and the interval wide — promising, not conclusive.”</div>
+  <div class="a c" data-s="12.2" data-d="0.3" style="left:526px;top:352px;background:transparent;border-color:#55524B;color:var(--lt)">reads AnalyticsService output only</div>
+  <div class="a c" data-s="12.35" data-d="0.3" style="left:526px;top:384px;background:transparent;border-color:#55524B;color:var(--lt)">can’t fabricate sample sizes</div>
+  <div class="a" data-s="12.6" data-d="0.3" style="left:526px;top:424px;width:372px;height:40px;border:1.5px dashed var(--warn);border-radius:10px"></div>
+  <div class="a t mono" data-s="12.65" data-d="0.3" style="left:540px;top:435px;font-size:11px;color:#E3B466">too few valid → INSUFFICIENT · no winner declared</div>
+</div>
+
+<!-- ============ S5 · Principle ============ -->
+<div class="scene" data-s="13.4" data-d="0.01" data-dy="0">
+  <div class="a dark" data-s="13.5" data-d="0.4" style="left:40px;top:150px;width:880px;height:330px;box-shadow:6px 6px 0 var(--ok)"></div>
+  <div class="a" data-s="13.7" data-d="0.4" style="left:72px;top:182px;width:420px;font:700 48px/52px IN;letter-spacing:-.025em;color:var(--bg)">The gate,<br>not the payout.</div>
+  <div class="a" data-s="14.2" data-d="0.4" style="left:72px;top:306px;width:400px;font:400 16px/23px IN;color:var(--lt)">Any project can wire an agent to a transfer call. AB/C decides when that call is allowed.</div>
+  <div class="a" data-s="14.5" data-d="0.4" style="left:72px;top:372px;width:410px;font:600 16px/23px IN;color:var(--mint)">AI-orchestrated. Human-verified. Economically rewarded.</div>
+
+  <div class="a t mono" data-s="13.9" data-d="0.3" style="left:640px;top:190px;font-size:11px;color:#A8A398">DETERMINISTIC GATE</div>
+  <div class="a" data-s="13.9" data-d="0.3" style="left:532px;top:272px;width:100px;height:86px;border:1.5px solid #55524B;border-radius:12px;background:var(--dark2);color:var(--lt);font:600 14px/20px IN;text-align:center;padding-top:22px">Reward<br>Agent</div>
+  <div class="a" id="gate" data-s="13.9" data-d="0.3" style="left:668px;top:210px;width:16px;height:210px;border-radius:8px;background:#55524B"></div>
+  <div class="a" data-s="13.9" data-d="0.3" style="left:790px;top:272px;width:100px;height:86px;border:1.5px solid var(--mint);border-radius:12px;background:#22352C;color:var(--mint);font:700 14px/20px IN;text-align:center;padding-top:22px">USDC<br><span class="mono" style="font-size:11px;font-weight:400">Arc Testnet</span></div>
+  <div class="a" id="coinA" style="left:0;top:292px;width:22px;height:22px;border-radius:50%;background:var(--mint);opacity:0"></div>
+  <div class="a" id="coinB" style="left:0;top:326px;width:22px;height:22px;border-radius:50%;background:var(--err);opacity:0"></div>
+  <div class="a t" id="xB" style="left:640px;top:330px;font:700 20px/20px IN;color:var(--err);opacity:0">✕</div>
+  <div class="a c" data-s="14.9" data-d="0.3" style="left:560px;top:432px;background:transparent;border-color:var(--mint);color:var(--mint)">VALID → paid</div>
+  <div class="a c" data-s="15.0" data-d="0.3" style="left:706px;top:432px;background:transparent;border-color:#C96A6A;color:#E59A9A">REJECT → blocked</div>
+</div>
+
+<!-- footer -->
+<div class="a mono t" style="left:40px;top:504px;font-size:11px;font-weight:700;color:#6B430C;background:var(--warnbg);border:1.5px solid var(--warn);border-radius:999px;padding:3px 10px">Illustrative example</div>
+<div class="a mono t" style="left:214px;top:507px;font-size:11px;color:var(--muted)">invented responses · not real experiment results · testnet USDC has no real value</div>
+
+<script>
+const ST=[["1 Design",0,3.5],["2 Verify",3.5,7.1],["3 Reward",7.1,10.6],["4 Analyze",10.6,13.4],["5 Principle",13.4,99]];
+const sd=document.getElementById('steps');
+const els=ST.map(s=>{const d=document.createElement('div');d.className='step a';d.textContent=s[0];sd.appendChild(d);return d});
+let cx=920;for(let i=ST.length-1;i>=0;i--){const w=els[i].offsetWidth;cx-=w;els[i].style.left=cx+'px';els[i].style.top='15px';cx-=7}
+// participant dots (random assignment) in S1
+const dd=document.getElementById('dots');const asg=[0,1,1,0,1,0,0,1,1,0,1,0];const cnt=[0,0];
+asg.forEach((v,i)=>{const e=document.createElement('div');e.className='a dot';e.dataset.s=(2.7+i*0.07).toFixed(2);e.dataset.d='0.2';e.dataset.dy='-6';
+ e.style.left=(496+v*210+14+cnt[v]*14)+'px';e.style.top='438px';e.style.background=v?'var(--ok)':'var(--ink)';cnt[v]++;dd.appendChild(e)});
+const TXT='I want to test which onboarding screen is easier to understand';
+const cl=v=>Math.max(0,Math.min(1,v)),eo=p=>1-Math.pow(1-p,3);
+const items=[...document.querySelectorAll('[data-s]')];
+const fills=[...document.querySelectorAll('[data-bs]')];
+const nums=[...document.querySelectorAll('[data-num]')];
+const acts=[...document.querySelectorAll('[data-act]:not(.st)')];
+const sts=[...document.querySelectorAll('.st')];
+const $=id=>document.getElementById(id);
+function render(t){
+  els.forEach((e,i)=>{const on=t>=ST[i][1]&&t<ST[i][2];e.style.background=on?'var(--ink)':'transparent';e.style.color=on?'var(--bg)':'#8A8378';e.style.borderColor=on?'var(--ink)':'var(--bd)'});
+  for(const e of items){
+    const s=+e.dataset.s,d=+e.dataset.d,en=e.dataset.e?+e.dataset.e:null,dy=e.dataset.dy!==undefined?+e.dataset.dy:8;
+    const p=eo(cl((t-s)/d));let o=p;
+    if(en!==null)o*=1-cl((t-en)/0.3);
+    e.style.opacity=o;e.style.visibility=o<=0.001?'hidden':'visible';
+    e.style.transform=`translateY(${(1-p)*dy}px)`;
+  }
+  // typewriter + caret
+  const n=Math.floor(cl((t-0.4)/1.3)*TXT.length);
+  const ty=$('typ');ty.textContent=TXT.slice(0,n)+(t>0.4&&t<1.9&&Math.floor(t*4)%2==0?'▏':'');
+    // generic bars / counters
+  for(const f of fills)f.style.width=(+f.dataset.w*eo(cl((t-+f.dataset.bs)/+f.dataset.bd)))+'px';
+  for(const m of nums)m.textContent=Math.round(+m.dataset.num*eo(cl((t-+m.dataset.ns)/+m.dataset.nd)));
+  // activations (checkmarks, state dots)
+  for(const a of acts){const on=t>=+a.dataset.act;
+    if(a.classList.contains('chk')){a.style.background=on?'#2D5A47':'transparent';a.style.borderColor=on?'#2D5A47':'#55524B';a.style.color=on?'#7FD0A9':'transparent';a.textContent='✓'}
+    else{a.style.background=on?'var(--ok)':'#fff';a.style.borderColor=on?'var(--ok)':'var(--bd)';a.style.color=on?'#fff':'transparent';a.textContent='✓'}}
+  for(const s of sts){const on=t>=+s.dataset.act;const cur=on&&t<+s.dataset.act+0.25;
+    const dot=s.firstElementChild,lab=s.lastElementChild;
+    dot.style.background=on?'var(--ok)':'var(--bg)';dot.style.border='2px solid '+(on?'var(--ok)':'var(--bd)');
+    lab.style.color=on?'var(--ink)':'#A59D90';s.style.opacity=on?1:0.9}
+  // S2 row 3: hard rule flips the score
+  const flip=t>=6.3;
+  $('r3f').style.background=flip?'var(--err)':'var(--ok)';
+  $('r3n').style.color='var(--ok)';
+  const sc=$('r3n');if(flip){sc.style.opacity=Math.min(+sc.style.opacity||0,1-cl((t-6.3)/0.2))}
+  $('r3x').style.opacity=flip?eo(cl((t-6.4)/0.25)):0;
+  // S5 diagram: coins and gate
+  const gate=$('gate'),cA=$('coinA'),cB=$('coinB'),xB=$('xB');
+  const pa=cl((t-14.3)/0.8);cA.style.left=(600+pa*200)+'px';
+  cA.style.opacity=(t>=14.3?1:0)*(1-cl((t-15.1)/0.25));
+  const pb=cl((t-14.8)/0.4);cB.style.left=(600+eo(pb)*46)+'px';
+  cB.style.opacity=t>=14.8?1-cl((t-15.55)/0.2):0;
+  gate.style.background=(t>=14.45&&t<15.0)?'var(--mint)':(t>=15.2&&t<15.7)?'var(--err)':'#55524B';
+  xB.style.opacity=t>=15.25?eo(cl((t-15.25)/0.2)):0;
+}
+render(0);
+</script></body></html>

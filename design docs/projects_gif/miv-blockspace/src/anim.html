@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:SG;src:url(SpaceGrotesk-Variable.ttf);font-weight:300 700}
+@font-face{font-family:PM;src:url(IBMPlexMono-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:960px;height:540px;overflow:hidden;background:#020713}
+#s{position:relative;width:960px;height:540px;background:#020713;overflow:hidden;font-family:SG,Arial,sans-serif;color:#EAFBFF}
+#s div{position:absolute;white-space:nowrap}
+</style></head><body><div id="s"></div>
+<script>
+const C={bg:'#020713',panel:'#061B2A',pri:'#00A9D6',ok:'#24F7B5',warn:'#FFE45E',bad:'#FF4D8D',txt:'#EAFBFF',mut:'#8BB8C8',div:'#075C78',sh:'#006E9C'};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const win=(t,a,b,f=0.3)=>cl((t-a)/f)*cl((b-t)/f); // fade in/out
+let H='';
+function box(x,y,w,h,o={}){const{b=C.div,bg=C.panel,sh=0,op=1,bw=2}=o;
+ H+=`<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};border:${bw}px solid ${b};opacity:${op};${sh?`box-shadow:4px 4px 0 ${C.sh};`:''}"></div>`}
+function tx(x,y,s,o={}){const{size=16,color=C.txt,wt=500,mono=0,al='l',w=0,op=1,up=0,ls=0}=o;
+ const lh=Math.round(size*1.25);
+ let pos=al==='c'?`left:${x-w/2}px;width:${w}px;text-align:center;`:al==='r'?`left:${x-w}px;width:${w}px;text-align:right;`:`left:${x}px;`+(w?`width:${w}px;`:'');
+ H+=`<div class="t" style="${pos}top:${y}px;font-size:${size}px;line-height:${lh}px;color:${color};font-weight:${wt};font-family:${mono?'PM':'SG'},monospace;opacity:${op};${up?'text-transform:uppercase;':''}letter-spacing:${ls}px">${s}</div>`}
+function logo(x,y,s=34){ // MIV mark: three stacked blocks in project's brutalist style
+ box(x,y,s,s,{b:C.pri,bg:C.bg,bw:2});
+ const u=s-12;box(x+6,y+6,u,u*0.28,{b:C.pri,bg:C.pri,bw:0});box(x+6,y+6+u*0.36,u*0.7,u*0.28,{b:C.ok,bg:C.ok,bw:0});box(x+6,y+6+u*0.72,u*0.5,u*0.28,{b:C.bad,bg:C.bad,bw:0});}
+// ---- data (illustrative) ----
+const SPAM=[2,5,9,12,15,18],SUS=[4,10,16];
+const cls=i=>SPAM.includes(i)?'spam':SUS.includes(i)?'sus':'ok';
+const KEY=[ // grid keyframes
+ {t:0,x:520,y:158,s:48,g:8},{t:2.4,x:520,y:158,s:48,g:8},{t:3.0,x:60,y:150,s:48,g:8},
+ {t:5.2,x:60,y:150,s:48,g:8},{t:5.9,x:107,y:238,s:22,g:4},{t:99,x:107,y:238,s:22,g:4}];
+function gridPos(t){for(let i=0;i<KEY.length-1;i++){const a=KEY[i],b=KEY[i+1];if(t<=b.t){const k=eo(seg(t,a.t,b.t));return{x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k),s:lerp(a.s,b.s,k),g:lerp(a.g,b.g,k)}}}return KEY[KEY.length-1]}
+function cellStyle(c){return c==='spam'?{b:C.bad,bg:C.bad}:c==='sus'?{b:C.warn,bg:'#4a4210'}:c==='ok'?{b:C.ok,bg:'#0b3b34'}:{b:C.pri,bg:'#073045'}}
+function grid(t,op){
+ const p=gridPos(t);
+ for(let i=0;i<20;i++){
+  const r=Math.floor(i/5),c=i%5;
+  const appear=seg(t,0.9+i*0.045,1.1+i*0.045);
+  const tScore=3.0+i*0.1; const scored=t>=tScore;
+  const flash=scored&&t<tScore+0.12;
+  let st=scored?cellStyle(cls(i)):cellStyle('n');
+  if(flash)st={b:C.txt,bg:C.txt};
+  box(p.x+c*(p.s+p.g),p.y+r*(p.s+p.g),p.s,p.s,{b:st.b,bg:st.bg,op:op*eo(appear),bw:p.s>30?2:1.5});
+ }
+ return p}
+// ---- scenes ----
+function topbar(t,step){
+ logo(32,16,34);
+ tx(76,20,'MIV Blockspace',{size:20,wt:700});
+ tx(76,40,'spam MEV observability for Monad',{size:12,color:C.mut,wt:500});
+ const names=['INPUT','PROCESS','OUTPUT','PRINCIPLE'];
+ names.forEach((n,i)=>{const x=480+i*112,on=i===step;
+  box(x,20,104,30,{b:on?C.pri:C.div,bg:on?C.pri:C.bg,bw:2});
+  tx(x+52,26,`${i+1} ${n}`,{size:12,wt:700,color:on?C.bg:C.mut,al:'c',w:104,mono:0,ls:0.5});});
+ H+=`<div style="left:0;top:62px;width:960px;height:2px;background:${C.div}"></div>`;
+}
+function foot(){
+ H+=`<div style="left:0;top:500px;width:960px;height:2px;background:${C.div}"></div>`;
+ tx(32,512,'Illustrative example — sample data, not live',{size:13,color:C.warn,wt:600});
+ tx(928,512,'Research prototype · not an official Monad product',{size:13,color:C.mut,al:'r',w:420});
+}
+function title(s,sub,op){tx(32,76,s,{size:28,wt:700,op,up:0});tx(32,112,sub,{size:15,color:C.mut,op})}
+
+function scene1(t){const op=win(t,-1,2.6,0.3);if(op<=0)return;
+ title('Finalized Monad blocks arrive','Block Listener reads each block with its receipts and event logs',op);
+ ['BLOCK N','BLOCK N+1','BLOCK N+2'].forEach((l,i)=>{
+  const k=eo(seg(t,0.15+i*0.25,0.55+i*0.25));
+  box(60-(1-k)*120,158+i*72,260,56,{b:C.pri,sh:1,op:op*k});
+  tx(80-(1-k)*120,170+i*72,l,{size:20,wt:700,mono:0,op:op*k});
+  tx(300-(1-k)*120,174+i*72,'finalized',{size:13,color:C.ok,al:'r',w:100,op:op*k,wt:600});
+  });
+ const k2=eo(seg(t,0.9,1.3));
+ H+=`<div style="left:330px;top:${158+144+28-2}px;width:${150*k2}px;height:4px;background:${C.pri};opacity:${op}"></div>`;
+ if(k2>0.9)H+=`<div style="left:476px;top:${158+144+28-8}px;width:0;height:0;border-left:14px solid ${C.pri};border-top:8px solid transparent;border-bottom:8px solid transparent;opacity:${op}"></div>`;
+ tx(520,132,'Transactions in block N+2',{size:14,color:C.mut,op:op*eo(seg(t,0.8,1.2)),wt:600});
+ tx(520,386,'Collect block data → receipts → event logs',{size:14,color:C.txt,op:op*eo(seg(t,1.8,2.2))});
+ tx(60,386,'Source: Monad network',{size:14,color:C.mut,op:op*eo(seg(t,1,1.4))});
+}
+function scene2(t){const op=win(t,2.8,5.6,0.3);if(op<=0)return;
+ title('Each transaction gets a deterministic score','Five weighted signals, summed per tx and capped at 100',op);
+ const n=Math.min(20,Math.max(0,Math.floor((t-3.0)/0.1)+1));
+ tx(60,368,`scored ${n}/20 tx`,{size:14,color:C.mut,mono:1,op});
+ [['normal',C.ok],['suspicious',C.warn],['spam',C.bad]].forEach(([l,c],i)=>{
+  box(60+i*100,396,14,14,{b:c,bg:c,bw:0,op});tx(80+i*100,394,l,{size:14,op});});
+ const X=396;
+ box(X,140,524,260,{b:C.div,sh:1,op});
+ tx(X+16,152,'SIGNALS  (weight)',{size:13,color:C.mut,wt:700,ls:1,op});
+ const sg=[['dex_no_transfer',35,'DEX call, no token transfer'],['reverted',25,'failed execution'],['low_gas_efficiency',20,'low gas used vs. limit'],['repeated_sender',15,'same sender keeps repeating'],['low_value',5,'extremely low-value execution']];
+ sg.forEach(([nm,w,d],i)=>{const y=182+i*42;const k=eo(seg(t,3.0+i*0.15,3.6+i*0.15));
+  tx(X+16,y,nm,{size:16,mono:1,color:C.pri,op:op*k,wt:700});
+  tx(X+16,y+20,d,{size:12,color:C.mut,op:op*k});
+  box(X+250,y+4,w*6,14,{b:C.pri,bg:C.pri,bw:0,op:op*k*0+op*0.0});
+  H+=`<div style="left:${X+250}px;top:${y+4}px;width:${w*6*k}px;height:16px;background:${i<2?C.bad:i<4?C.warn:C.pri};opacity:${op}"></div>`;
+  tx(X+250+w*6+10,y+2,`+${w}`,{size:16,mono:1,op:op*k,wt:700});});
+ // thresholds
+ const by=428,W=492,x0=X+16;
+ const parts=[['0–39 normal',0.4,C.ok],['40–69 suspicious',0.3,C.warn],['70–100 spam',0.3,C.bad]];
+ let cx=x0;parts.forEach(([l,f,c])=>{const w=W*f;H+=`<div style="left:${cx}px;top:${by}px;width:${w-3}px;height:14px;background:${c};opacity:${op*eo(seg(t,4.2,4.7))}"></div>`;
+  tx(cx,by+20,l,{size:13,color:c,op:op*eo(seg(t,4.3,4.8)),wt:600});cx+=w});
+ tx(X+16,by-26,'Classification by total score',{size:13,color:C.mut,op:op*eo(seg(t,4.2,4.7)),wt:700,ls:0.5});
+}
+function scene3(t){const op=win(t,5.6,8.4,0.3);if(op<=0)return;
+ title('Block metrics → gas floor → on-chain','Spam pressure sets an adaptive, advisory gas-floor recommendation',op);
+ const Y=140,Hh=236,cards=[40,350,660];
+ const ks=[0,1,2].map(i=>eo(seg(t,6.0+i*0.35,6.5+i*0.35)));
+ cards.forEach((x,i)=>box(x,Y,260,Hh,{b:C.div,sh:1,op:op*ks[i]}));
+ // card A
+ tx(56,Y+12,'BLOCK METRICS',{size:13,color:C.mut,wt:700,ls:1,op:op*ks[0]});
+ const sr=Math.round(30*eo(seg(t,6.2,7.0)));
+ tx(56,Y+34,`${sr}%`,{size:48,mono:1,color:C.bad,wt:700,op:op*ks[0]});
+ tx(150,Y+54,'spam_ratio',{size:15,mono:1,color:C.mut,op:op*ks[0]});
+ tx(56,Y+196,'6 of 20 tx scored spam',{size:14,color:C.txt,op:op*ks[0]});
+ // card B
+ tx(366,Y+12,'GAS MODEL',{size:13,color:C.mut,wt:700,ls:1,op:op*ks[1]});
+ tx(366,Y+32,'suggested_g_min',{size:16,mono:1,color:C.warn,op:op*ks[1],wt:700});
+ const k=eo(seg(t,6.9,7.7)),base=Y+196;
+ box(386,base-60,70,60,{b:C.mut,bg:'#17394a',op:op*ks[1]});
+ box(500,base-60-60*k,70,60+60*k,{b:C.warn,bg:C.warn,op:op*ks[1]});
+ tx(421,base+6,'static',{size:13,color:C.mut,al:'c',w:90,op:op*ks[1]});
+ tx(535,base+6,'adaptive',{size:13,color:C.warn,al:'c',w:90,op:op*ks[1],wt:700});
+ tx(366,Y+62,'rises with spam pressure',{size:13,color:C.mut,op:op*ks[1]});
+ // card C
+ tx(676,Y+12,'SPAMORACLE.SOL',{size:13,color:C.mut,wt:700,ls:1,op:op*ks[2]});
+ tx(676,Y+36,'updateMetrics(...)',{size:17,mono:1,color:C.ok,wt:700,op:op*ks[2]});
+ const kc=eo(seg(t,7.2,7.7));
+ box(676,Y+74,172,28,{b:C.ok,bg:C.bg,op:op*kc});tx(686,Y+80,'threshold_crossed',{size:14,mono:1,color:C.ok,op:op*kc});
+ tx(676,Y+112,'spam_ratio crosses 20%',{size:14,op:op*kc});
+ tx(676,Y+150,'Advisory data feed:',{size:14,color:C.mut,op:op*kc});
+ tx(676,Y+172,'stores the latest value,',{size:14,color:C.mut,op:op*kc});
+ tx(676,Y+194,'enforces nothing.',{size:14,color:C.mut,op:op*kc});
+ // arrows
+ [[300,50],[610,50]].forEach(([ax,w],i)=>{const a=eo(seg(t,6.4+i*0.5,6.9+i*0.5));
+  H+=`<div style="left:${ax}px;top:${Y+Hh/2-2}px;width:${(w-12)*a}px;height:4px;background:${C.pri};opacity:${op}"></div>`;
+  if(a>0.9)H+=`<div style="left:${ax+w-14}px;top:${Y+Hh/2-8}px;width:0;height:0;border-left:12px solid ${C.pri};border-top:8px solid transparent;border-bottom:8px solid transparent;opacity:${op}"></div>`;});
+ const ke=eo(seg(t,7.3,7.8));
+ tx(40,Y+Hh+20,'Oracle Publisher  ·  dry-run by default (ORACLE_DRY_RUN=true)',{size:15,mono:1,color:C.txt,op:op*ke});
+ tx(40,Y+Hh+48,'Also stored in SQLite → served by FastAPI → shown on the dashboard',{size:15,color:C.mut,op:op*ke});
+}
+function scene4(t){const op=seg(t,8.5,9.1);if(op<=0)return;
+ tx(480,150,'THE PRINCIPLE',{size:14,color:C.pri,al:'c',w:600,wt:700,ls:3,op});
+ tx(480,186,'Estimates spam pressure,',{size:46,wt:700,al:'c',w:900,op});
+ tx(480,244,'not intent.',{size:46,wt:700,color:C.ok,al:'c',w:900,op:op*eo(seg(t,8.7,9.2))});
+ const chips=[['DETERMINISTIC',C.pri],['EXPLAINABLE',C.ok],['ADVISORY ONLY',C.warn]];
+ chips.forEach(([l,c],i)=>{const k=eo(seg(t,9.0+i*0.15,9.4+i*0.15));const x=160+i*220;
+  box(x,330,200,44,{b:c,sh:1,op:k});tx(x+100,341,l,{size:16,wt:700,color:c,al:'c',w:200,op:k,ls:1});});
+ tx(480,404,'Observable on-chain signals in — an explainable gas-floor advisory out.',{size:16,color:C.mut,al:'c',w:900,op:eo(seg(t,9.4,9.8))});
+}
+function render(t){
+ H='';
+ const step=t<2.7?0:t<5.7?1:t<8.5?2:3;
+ topbar(t,step);
+ scene1(t);
+ const sOp=win(t,2.8,5.6,0.3), g1=win(t,-1,2.6,0.3), g3=win(t,5.6,8.4,0.3);
+ const gop=Math.max(g1,sOp,g3, (t>2.4&&t<3.0)||(t>5.2&&t<5.9)?1:0);
+ scene2(t);scene3(t);
+ if(gop>0&&t<8.5) grid(t,Math.min(1,gop<1&&!(t>2.4&&t<6)?gop:1)*(t>8.0?cl((8.5-t)/0.5):1));
+ scene4(t);
+ foot();
+ document.getElementById('s').innerHTML=H;
+}
+render(0);
+</script></body></html>

@@ -1,0 +1,159 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(SpaceGrotesk-Variable.ttf);font-weight:300 700}
+@font-face{font-family:IN;src:url(Inter-Regular.otf);font-weight:400}
+@font-face{font-family:IN;src:url(Inter-SemiBold.otf);font-weight:700}
+@font-face{font-family:JB;src:url(JetBrainsMono-Regular.ttf);font-weight:400}
+@font-face{font-family:JB;src:url(JetBrainsMono-Bold.ttf);font-weight:700}
+:root{--paper:#EFEFE8;--ink:#101114;--blue:#1E3FE0;--mark:#FF8C1A;--sig:#7A3BF5;--void:#E8402C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:960px;height:540px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:IN,sans-serif;position:relative}
+.a{position:absolute}.t{white-space:nowrap}
+.sg{font-family:SG,sans-serif;font-weight:700}.jb{font-family:JB,monospace}
+.box{border:2px solid var(--ink);background:var(--paper)}
+.stamp{box-shadow:4px 4px 0 var(--ink)}
+.chip{border:2px solid var(--ink);padding:3px 8px;font:700 12px JB,monospace;white-space:nowrap;background:var(--paper)}
+.step{font:700 12px JB,monospace;padding:4px 9px;border:2px solid var(--ink);white-space:nowrap}
+.bar{background:#c9c9c9;height:6px}
+</style></head><body>
+<!-- header -->
+<div class="a" style="left:0;top:0;width:960px;height:52px;border-bottom:2px solid var(--ink)"></div>
+<div class="a" style="left:40px;top:16px;width:18px;height:18px;background:var(--mark);border:2px solid var(--ink)"></div>
+<div class="a sg t" style="left:68px;top:11px;font-size:26px;line-height:30px">LucidUI</div>
+<div id="steps"></div>
+
+<!-- titles -->
+<div class="a sg t" data-s="0.1" data-d="0.4" data-e="2.6" style="left:40px;top:66px;font-size:30px;line-height:36px">Upload a UI screenshot</div>
+<div class="a t" data-s="0.2" data-d="0.4" data-e="2.6" style="left:40px;top:106px;font-size:16px;line-height:22px">Processed in memory — never written to disk by default.</div>
+<div class="a sg t" data-s="2.95" data-d="0.4" data-e="5.8" style="left:40px;top:66px;font-size:30px;line-height:36px">Two independent readings</div>
+<div class="a t" data-s="3.05" data-d="0.4" data-e="5.8" style="left:40px;top:106px;font-size:16px;line-height:22px">Computer vision + OCR measure it. UIClip scores it separately.</div>
+<div class="a sg t" data-s="6.15" data-d="0.4" data-e="8.8" style="left:40px;top:66px;font-size:30px;line-height:36px">An LLM explains the numbers</div>
+<div class="a t" data-s="6.25" data-d="0.4" data-e="8.8" style="left:40px;top:106px;font-size:16px;line-height:22px">It reads the metric JSON only — never the screenshot.</div>
+
+<!-- mock screenshot -->
+<div id="mock" class="a" data-s="0.25" data-d="0.5" data-e="8.8" data-dy="-16" style="left:40px;top:150px;width:300px;height:330px;border:2px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);overflow:hidden">
+  <div class="a" style="left:0;top:0;width:296px;height:28px;background:#f1f1f1;border-bottom:1px solid #ddd"></div>
+  <div class="a" style="left:10px;top:6px;width:16px;height:16px;background:#555"></div>
+  <div class="a bar" style="left:190px;top:11px;width:26px"></div><div class="a bar" style="left:224px;top:11px;width:26px"></div><div class="a bar" style="left:258px;top:11px;width:26px"></div>
+  <div class="a t" style="left:14px;top:40px;font:700 20px/26px IN;color:#222">Plan your week</div>
+  <div class="a bar" style="left:14px;top:78px;width:260px"></div><div class="a bar" style="left:14px;top:90px;width:240px"></div><div class="a bar" style="left:14px;top:102px;width:180px"></div>
+  <div class="a t" style="left:14px;top:120px;font:400 13px/18px IN;color:#9a9a9a">Learn more about pricing</div>
+  <div class="a" style="left:14px;top:156px;width:128px;height:72px;border:1px solid #ddd"><div class="a bar" style="left:10px;top:12px;width:60px"></div><div class="a bar" style="left:10px;top:28px;width:100px"></div><div class="a bar" style="left:10px;top:40px;width:80px"></div></div>
+  <div class="a" style="left:154px;top:156px;width:128px;height:72px;border:1px solid #ddd"><div class="a bar" style="left:10px;top:12px;width:60px"></div><div class="a bar" style="left:10px;top:28px;width:100px"></div><div class="a bar" style="left:10px;top:40px;width:80px"></div></div>
+  <div class="a t" style="left:14px;top:248px;width:110px;height:34px;background:#1E3FE0;color:#fff;font:700 13px/34px IN;text-align:center">Start</div>
+  <div class="a t" style="left:134px;top:248px;width:110px;height:34px;background:#e6e6e6;color:#777;font:700 13px/34px IN;text-align:center">Later</div>
+  <div class="a bar" style="left:14px;top:300px;width:120px"></div>
+  <!-- detection overlays -->
+  <div class="ov" data-s="3.3" data-d="0.01" style="left:2px;top:2px;width:292px;height:26px"></div>
+  <div class="ov" data-s="3.45" data-d="0.01" style="left:10px;top:38px;width:140px;height:30px"></div>
+  <div class="ov" data-s="3.6" data-d="0.01" style="left:10px;top:74px;width:268px;height:38px"></div>
+  <div class="ov" data-s="3.75" data-d="0.01" style="left:152px;top:154px;width:132px;height:76px"></div>
+  <div class="ov" data-s="3.9" data-d="0.01" style="left:10px;top:154px;width:132px;height:76px"></div>
+  <div class="ov" data-s="4.05" data-d="0.01" style="left:10px;top:246px;width:114px;height:38px"></div>
+  <div class="ov" data-s="4.2" data-d="0.01" style="left:130px;top:246px;width:118px;height:38px"></div>
+  <div class="ov2" data-s="4.5" data-d="0.01" style="left:10px;top:36px;width:162px;height:34px"></div>
+  <div class="ov2" data-s="4.9" data-d="0.01" style="left:10px;top:117px;width:166px;height:25px"></div>
+</div>
+<style>.ov{position:absolute;border:2px dashed var(--blue)}.ov2{position:absolute;border:3px solid var(--mark)}</style>
+<div class="a chip" data-s="4.5" data-d="0.01" data-e="5.8" style="left:232px;top:176px;background:var(--ink);color:var(--paper);display:none"></div>
+<div class="a chip" data-s="4.55" data-d="0.15" data-e="5.8" data-dy="0" style="left:226px;top:184px;border-color:var(--mark);background:var(--ink);color:#fff;z-index:5">15.9:1</div>
+<div class="a chip" data-s="4.95" data-d="0.15" data-e="5.8" data-dy="0" style="left:232px;top:268px;border-color:var(--mark);background:var(--ink);color:#fff;z-index:5">2.8:1</div>
+<div class="a chip" data-s="6.2" data-d="0.3" data-e="8.8" style="left:48px;top:158px;background:var(--void);color:#fff;border-color:var(--ink)">NOT SENT ✕</div>
+
+<!-- S1 right -->
+<div class="a box stamp" data-s="0.6" data-d="0.4" data-e="2.6" style="left:380px;top:150px;width:540px;height:330px"></div>
+<div class="a sg t" data-s="0.8" data-d="0.3" data-e="2.6" style="left:404px;top:168px;font-size:20px">Upload one screenshot</div>
+<div class="a chip" data-s="1.0" data-d="0.3" data-e="2.6" style="left:404px;top:206px;border-color:var(--blue);color:var(--blue)">POST /api/v1/analyses/single</div>
+<div class="a" data-s="1.3" data-d="0.4" data-e="2.6" style="left:404px;top:258px;width:492px;height:44px;border:2px solid var(--ink);background:#fff"></div>
+<div class="a" id="prog" data-s="1.3" data-d="0.01" data-e="2.6" style="left:408px;top:262px;height:36px;background:var(--blue);width:0"></div>
+<div class="a jb t" data-s="1.3" data-d="0.3" data-e="2.6" id="progtxt" style="left:420px;top:272px;font-size:12px;font-weight:700;mix-blend-mode:difference;color:#fff">screenshot.png</div>
+<div class="a chip" data-s="1.7" data-d="0.3" data-e="2.6" style="left:404px;top:326px">kept in memory only</div>
+<div class="a chip" data-s="1.9" data-d="0.3" data-e="2.6" style="left:404px;top:366px">never sent to the LLM</div>
+<div class="a chip" data-s="2.1" data-d="0.3" data-e="2.6" style="left:404px;top:406px">UIClip runs locally</div>
+
+<!-- S2 right -->
+<div class="a box stamp" data-s="3.0" data-d="0.4" data-e="5.8" style="left:380px;top:150px;width:540px;height:186px;border-top:6px solid var(--blue)"></div>
+<div class="a sg t" data-s="3.2" data-d="0.3" data-e="5.8" style="left:400px;top:166px;font-size:19px">LucidUI metric engine</div>
+<div class="a jb t" data-s="3.2" data-d="0.3" data-e="5.8" style="left:400px;top:192px;font-size:12px">OpenCV + OCR · no AI model</div>
+<div class="a t" data-s="4.6" data-d="0.3" data-e="5.8" style="left:400px;top:222px;font-size:15px"><b>Contrast</b> · 1 of 2 text regions below the 4.5:1 reference</div>
+<div class="a t" data-s="4.3" data-d="0.3" data-e="5.8" style="left:400px;top:252px;font-size:15px"><b>Detected elements</b> · 7 contours (the mock above)</div>
+<div class="a t" data-s="5.0" data-d="0.3" data-e="5.8" style="left:400px;top:282px;font-size:14px;color:#555">+ grouping, text density, more — each explainable</div>
+<div class="a jb t" data-s="3.9" data-d="0.3" data-e="5.8" style="left:400px;top:310px;font-size:12px;color:#444;display:none"></div>
+<div class="a chip" data-s="3.6" data-d="0.3" data-e="5.8" style="left:520px;top:346px;border-style:dashed">run independently · never see each other</div>
+<div class="a box stamp" data-s="3.3" data-d="0.4" data-e="5.8" style="left:380px;top:378px;width:540px;height:102px;border-top:6px solid var(--sig)"></div>
+<div class="a sg t" data-s="3.6" data-d="0.3" data-e="5.8" style="left:400px;top:394px;font-size:19px">UIClip · independent model</div>
+<div class="a t" data-s="3.6" data-d="0.3" data-e="5.8" style="left:400px;top:422px;font-size:14px">Scores the same screenshot — an opinion, not ground truth</div>
+<div class="a sg t" data-s="5.0" data-d="0.3" data-e="5.8" style="left:400px;top:446px;font-size:20px;color:var(--sig)">score 0.62</div>
+
+<!-- S3 right -->
+<div class="a box stamp jb" data-s="6.4" data-d="0.4" data-e="8.8" style="left:380px;top:150px;width:260px;height:96px;padding:14px 12px;font-size:12px;line-height:17px;background:#fff">{ "contrast": {<br>&nbsp; "regionsAnalyzed": 2,<br>&nbsp; "regionsBelowAAThreshold": 1<br>} }</div>
+<div class="a sg t" data-s="6.9" data-d="0.3" data-e="8.8" style="left:652px;top:176px;font-size:28px">→</div>
+<div class="a box stamp" data-s="7.0" data-d="0.4" data-e="8.8" style="left:700px;top:150px;width:220px;height:96px;background:var(--ink);color:var(--paper);padding:14px 14px"><div class="sg" style="font-size:19px;line-height:24px">LLM interpreter</div><div style="font-size:14px;line-height:19px;margin-top:6px">JSON in, plain language out</div></div>
+<div class="a sg t" data-s="7.5" data-d="0.3" data-e="8.8" style="left:790px;top:250px;font-size:24px">↓</div>
+<div class="a box stamp" data-s="7.6" data-d="0.5" data-e="8.8" style="left:380px;top:290px;width:540px;height:190px;border-top:6px solid var(--mark)"></div>
+<div class="a sg t" data-s="7.7" data-d="0.3" data-e="8.8" style="left:400px;top:306px;font-size:19px">One combined report</div>
+<div class="a" data-s="7.9" data-d="0.4" data-e="8.8" style="left:400px;top:340px;width:500px;height:70px;border-left:4px solid var(--ink);padding:2px 14px;font-size:15px;line-height:22px">“1 of 2 measured text regions is below the 4.5:1 reference threshold — a potential review area.”</div>
+<div class="a chip" data-s="8.2" data-d="0.3" data-e="8.8" style="left:400px;top:426px;border-color:var(--blue);color:var(--blue)">metrics</div>
+<div class="a chip" data-s="8.3" data-d="0.3" data-e="8.8" style="left:480px;top:426px">LLM explanation</div>
+<div class="a chip" data-s="8.4" data-d="0.3" data-e="8.8" style="left:620px;top:426px;border-color:var(--sig);color:var(--sig)">UIClip score</div>
+
+<!-- S4 -->
+<div class="a" data-s="9.15" data-d="0.4" style="left:40px;top:150px;width:880px;height:330px;background:var(--ink);box-shadow:4px 4px 0 var(--mark)"></div>
+<div class="a sg" data-s="9.4" data-d="0.4" style="left:72px;top:182px;width:420px;font-size:48px;line-height:52px;color:var(--paper)">Flashlight,<br>Not a Judge.</div>
+<div class="a" data-s="9.9" data-d="0.4" style="left:72px;top:306px;width:400px;font-size:16px;line-height:23px;color:var(--paper)">Reports measurable signals. Never says a design is good or bad.</div>
+<div class="a" data-s="10.1" data-d="0.4" style="left:72px;top:372px;width:400px;font-size:16px;line-height:23px;color:var(--mark);font-weight:700">LucidUI and UIClip are shown side by side. A human decides.</div>
+<div id="beam" class="a" style="left:520px;top:150px;width:400px;height:330px"></div>
+<div id="fl" class="a" data-s="9.6" data-d="0.3" style="left:512px;top:305px;width:22px;height:22px;background:var(--mark);border:2px solid var(--paper)"></div>
+<div class="a chip bm" data-lit="0" style="left:600px;top:190px;background:var(--ink);color:var(--paper);border-color:var(--paper)">above reference threshold</div>
+<div class="a chip bm" data-lit="1" style="left:600px;top:306px;background:var(--ink);color:var(--paper);border-color:var(--paper)">below reference threshold</div>
+<div class="a chip bm" data-lit="2" style="left:600px;top:422px;background:var(--ink);color:var(--paper);border-color:var(--paper)">potential review area</div>
+
+<div class="a jb t" style="left:40px;top:504px;font-size:12px;font-weight:700;color:var(--ink);border:2px solid var(--ink);padding:3px 8px;background:var(--mark)">Illustrative example</div>
+<div class="a jb t" style="left:210px;top:507px;font-size:12px;color:#444">mock screen · values computed from it, not a real analysis</div>
+
+<script>
+const ST=[["1 Input",0,2.9],["2 Measure",2.9,6.1],["3 Explain",6.1,9.05],["4 Principle",9.05,99]];
+const sd=document.getElementById('steps');let x=960-40;
+const els=ST.map((s,i)=>{const d=document.createElement('div');d.className='step a';d.textContent=s[0];sd.appendChild(d);return d});
+// right-align
+let cx=920;for(let i=3;i>=0;i--){const w=els[i].offsetWidth;cx-=w;els[i].style.left=cx+'px';els[i].style.top='13px';cx-=8}
+const cl=(v)=>Math.max(0,Math.min(1,v)),eo=(p)=>1-Math.pow(1-p,3);
+const items=[...document.querySelectorAll('[data-s]')];
+const chips=[...document.querySelectorAll('.bm')];
+function render(t){
+  els.forEach((e,i)=>{const on=t>=ST[i][1]&&t<ST[i][2];e.style.background=on?'var(--ink)':'transparent';e.style.color=on?'var(--paper)':'#555';e.style.borderColor=on?'var(--ink)':'#999'});
+  for(const e of items){
+    const s=+e.dataset.s,d=+e.dataset.d,en=e.dataset.e?+e.dataset.e:null,dy=e.dataset.dy!==undefined?+e.dataset.dy:10;
+    let p=eo(cl((t-s)/d)),o=p;
+    if(en!==null){o*=1-cl((t-en)/0.3)}
+    e.style.opacity=o;e.style.visibility=o<=0.001?'hidden':'visible';
+    e.style.transform=`translateY(${(1-p)*dy}px)`;
+  }
+  // progress
+  const pp=eo(cl((t-1.35)/0.9));document.getElementById('prog').style.width=(484*pp)+'px';
+  // beam sweep: angle from top chip to bottom chip, settles on all lit by 10.5
+  const fl=document.getElementById('fl');
+  const fy=316; // flashlight origin y (abs)
+  const sw=cl((t-9.7)/0.9); // 0..1 sweep
+  const targets=[201,317,433];
+  let aim=t<9.7?targets[0]:(sw<1?targets[0]+(targets[2]-targets[0])*eo(sw):targets[1]);
+  if(sw>=1){aim=targets[1]}
+  const final=t>=10.5;
+  const op=eo(cl((t-9.6)/0.3));
+  const bx=document.getElementById('beam');
+  const w=final?400:400;
+  const a1=final?targets[0]-30:aim-40,a2=final?targets[2]+30:aim+40;
+  bx.style.background='var(--mark)';bx.style.opacity=op*0.28;
+  bx.style.clipPath=`polygon(0px ${fy-150}px,0px ${fy-150}px,400px ${a1-150}px,400px ${a2-150}px)`;
+  bx.style.clipPath=`polygon(0px ${fy-150}px,400px ${a1-150}px,400px ${a2-150}px)`;
+  chips.forEach((c,i)=>{
+    let lit=final?1:(t<9.7?0.0:cl(1-Math.abs(aim-targets[i])/70));
+    if(final) lit=1;
+    const base=eo(cl((t-9.5)/0.3));
+    c.style.opacity=base*(0.28+0.72*lit);
+    c.style.background=lit>0.5?'var(--mark)':'var(--ink)';
+    c.style.color=lit>0.5?'var(--ink)':'var(--paper)';
+    c.style.borderColor=lit>0.5?'var(--mark)':'var(--paper)';
+  });
+}
+render(0);
+</script></body></html>

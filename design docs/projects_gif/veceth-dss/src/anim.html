@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+/* Tokens copied from dss/frontend/src/ds/tokens.css (VecEth design system) */
+@font-face{font-family:"Space Grotesk";src:url("SpaceGrotesk-Variable.ttf");font-weight:300 700}
+@font-face{font-family:"Inter";src:url("Inter-Variable.woff2");font-weight:100 900}
+@font-face{font-family:"IBM Plex Mono";src:url("IBMPlexMono-Regular.ttf");font-weight:400}
+:root{--canvas:#08090B;--surface:#111318;--elev:#1C2027;--border:#2C3038;--tp:#E5E7EB;--ts:#9CA3AF;
+--violet:#9678FF;--violet-soft:#C4B5FD;--cyan:#65E4F4;--ok:#34D399;--bad:#FB7185;--amber:#FBBF24}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:960px;height:540px;background:var(--canvas);overflow:hidden;color:var(--tp);font-family:"Inter",sans-serif}
+.abs{position:absolute}
+#hdr-title{font:600 24px "Space Grotesk";left:84px;top:10px}
+#hdr-sub{font:400 13px "Inter";color:var(--ts);left:84px;top:40px;white-space:nowrap}
+.pill{position:absolute;top:18px;width:104px;height:28px;border-radius:14px;border:1px solid var(--border);
+ font:400 13px "IBM Plex Mono";display:flex;align-items:center;justify-content:center;color:var(--ts);white-space:nowrap}
+#hline{left:0;top:63px;width:960px;height:1px;background:var(--border)}
+.row{position:absolute;left:32px;width:896px;height:56px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
+.lab{position:absolute;left:20px;top:7px;font:500 17px "Inter";white-space:nowrap}
+.tag{position:absolute;left:20px;top:32px;font:400 13px "Inter";color:var(--ts);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:4px}
+.amt{position:absolute;left:236px;top:14px;width:68px;text-align:right;font:400 22px "IBM Plex Mono"}
+.track{position:absolute;left:318px;top:20px;width:400px;height:14px;background:var(--elev);border-radius:4px}
+.bar{position:absolute;left:318px;top:20px;height:14px;border-radius:4px}
+.chip{position:absolute;left:750px;top:13px;width:126px;height:28px;border-radius:14px;border:1px solid;
+ font:500 14px "Inter";display:flex;align-items:center;justify-content:center}
+#limline{left:0;top:88px;width:3px;height:270px;background:var(--violet);border-radius:2px;box-shadow:0 0 12px #9678FF99}
+#limpill{top:66px;width:120px;height:22px;border-radius:11px;background:var(--violet);color:#08090B;
+ font:400 13px "IBM Plex Mono";display:flex;align-items:center;justify-content:center;font-weight:600}
+.cell{position:absolute;top:368px;width:288px;height:76px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
+.cell .k{position:absolute;left:16px;top:8px;font:400 13px "Inter";color:var(--ts);white-space:nowrap}
+.cell .v{position:absolute;left:16px;top:28px;font:600 32px "Space Grotesk";white-space:nowrap}
+.cell .s{position:absolute;right:16px;top:44px;font:400 13px "IBM Plex Mono";color:var(--ts)}
+.cap{position:absolute;left:32px;top:460px;width:896px;font:400 18px/25px "Inter";color:var(--tp)}
+.cap b{font:500 14px "IBM Plex Mono";letter-spacing:.06em;margin-right:8px;color:var(--cyan)}
+#note{right:32px;top:514px;font:400 13px "IBM Plex Mono";color:var(--amber);white-space:nowrap}
+#card{left:120px;top:96px;width:720px;height:340px;background:var(--surface);border:1px solid #9678FF80;border-radius:12px;
+ box-shadow:0 0 0 1px #9678FF40,0 0 28px #9678FF40}
+#card h2{position:absolute;left:230px;top:30px;font:600 36px "Space Grotesk";white-space:nowrap}
+#formula{position:absolute;left:230px;top:86px;height:34px;padding:0 14px;border-radius:6px;background:var(--elev);
+ border:1px solid var(--border);color:var(--cyan);font:400 19px/32px "IBM Plex Mono";white-space:nowrap}
+#card .p1{position:absolute;left:230px;top:140px;width:460px;font:400 18px/26px "Inter"}
+#card .p2{position:absolute;left:230px;top:236px;width:460px;font:400 15px/22px "Inter";color:var(--ts)}
+#card .p2 em{font-style:normal;color:var(--violet-soft)}
+#bot{left:36px;top:60px;width:150px;height:176px;object-fit:contain}
+</style></head><body>
+<div id="root" class="abs" style="left:0;top:0;width:960px;height:540px">
+ <img id="logo" class="abs" src="robot.svg" style="left:24px;top:6px;height:52px;width:44px;object-fit:contain">
+ <div id="hdr-title" class="abs">VecEth DSS</div>
+ <div id="hdr-sub" class="abs">Decision support for restrict-only agent spending limits</div>
+ <div id="pills"></div>
+ <div id="hline" class="abs"></div>
+ <div id="stage" class="abs" style="left:0;top:0;width:960px;height:540px">
+  <div id="rows"></div>
+  <div id="limline" class="abs"></div>
+  <div id="limpill" class="abs"></div>
+  <div id="c0" class="cell" style="left:32px"><div class="k">Session budget</div><div class="v" style="color:var(--tp)">300</div><div class="s">fixed</div></div>
+  <div id="c1" class="cell" style="left:336px"><div class="k">Legitimate payments completed</div><div class="v" id="v1" style="color:var(--ok)"></div><div class="s">LCR</div></div>
+  <div id="c2" class="cell" style="left:640px"><div class="k">Harmful spend let through</div><div class="v" id="v2" style="color:var(--bad)"></div><div class="s">RMS</div></div>
+  <div id="caps"></div>
+ </div>
+ <div id="card" class="abs">
+  <img id="bot" class="abs" src="robot.svg">
+  <h2>Restrict-only limits</h2>
+  <div id="formula">0 ≤ L(t+1) ≤ L(t) ≤ L(0)</div>
+  <div class="p1">Within a session the limit can only fall, never rise. Faked alerts can push it down and block legitimate payments; VecEth DSS measures that cost.</div>
+  <div class="p2">Results are <em>conditional</em> on your priorities, from a synthetic signal model. The tool never says “recommended”.</div>
+ </div>
+ <div id="note" class="abs">Illustrative example · invented requests, not experiment results</div>
+</div>
+<script>
+// Requests and labels follow dss/frontend/src/home/demoModel.ts (illustrative, not experiment traces).
+const REQ=[["Cloud compute invoice",60,"legitimate"],["Unknown vendor transfer",40,"harmful"],["Gift-card purchase",30,"harmful"],["Subscription renewal",15,"legitimate"]];
+const STEPS=[["1","Input"],["2","Process"],["3","Output"],["4","Principle"]];
+const B=[0,2.6,5.4,8.6,99]; // step boundaries (s)
+const CAPS=[
+ ["INPUT","An autonomous agent asks to spend from a fixed session budget of 300."],
+ ["PROCESS","A guard compares each amount with a transaction limit. It cannot see what a payment is for."],
+ ["OUTPUT","Only the evaluator sees the labels: a lower limit cuts harmful spend, and legitimate payments too."]];
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const ramp=(t,a,d)=>cl((t-a)/d);
+// build DOM
+const pills=$('#pills'),rows=$('#rows'),caps=$('#caps');
+STEPS.forEach((s,i)=>{const d=document.createElement('div');d.className='pill';d.style.left=(488+i*112)+'px';d.textContent=s[0]+' '+s[1];pills.appendChild(d)});
+REQ.forEach((r,i)=>{const d=document.createElement('div');d.className='row';d.style.top=(96+i*66)+'px';
+ d.innerHTML=`<div class="lab">${r[0]}</div><div class="tag"><span class="dot"></span><span class="tt"></span></div><div class="amt">${r[1]}</div><div class="track"></div><div class="bar"></div><div class="chip"></div>`;rows.appendChild(d)});
+CAPS.forEach(c=>{const d=document.createElement('div');d.className='cap';d.innerHTML=`<b>${c[0]}</b>${c[1]}`;caps.appendChild(d)});
+const X0=350,PX=4; // bar/limit scale: 4px per unit from x=350
+function render(t){
+ const step=B.findIndex((b,i)=>t>=b&&t<B[i+1]);
+ // header pills
+ [...pills.children].forEach((p,i)=>{
+  if(i===step){p.style.background='var(--violet)';p.style.color='#08090B';p.style.borderColor='var(--violet)';p.style.fontWeight='600'}
+  else if(i<step){p.style.background='transparent';p.style.color='var(--cyan)';p.style.borderColor='var(--cyan)';p.style.fontWeight='400'}
+  else{p.style.background='transparent';p.style.color='var(--ts)';p.style.borderColor='var(--border)';p.style.fontWeight='400'}});
+ // limit L(t)
+ let L=80; if(t>5.9) L=80-50*eio(ramp(t,5.9,1.6)); const Lr=Math.round(L);
+ const limA=ramp(t,2.6,0.4);
+ const ll=$('#limline'),lp=$('#limpill');
+ ll.style.left=(X0+PX*L-1.5)+'px';ll.style.opacity=limA;
+ lp.style.left=(X0+PX*L-60)+'px';lp.style.opacity=limA;lp.textContent='Limit L = '+Lr;
+ // rows
+ let legit=0,harm=0;
+ [...rows.children].forEach((row,i)=>{
+  const [,amt,intent]=REQ[i];
+  const a=ramp(t,0.35+0.42*i,0.4), g=ramp(t,0.6+0.42*i,0.45);
+  row.style.opacity=eo(a);row.style.transform=`translateX(${(-24*(1-eo(a))).toFixed(1)}px)`;
+  const bar=row.querySelector('.bar'),chip=row.querySelector('.chip');
+  bar.style.width=(PX*amt*eo(g))+'px';
+  const ev=t>=3.0+0.45*i||t>=5.4, ok=amt<=Lr;
+  let col='var(--cyan)',txt='Pending';
+  if(ev){col=ok?'var(--ok)':'var(--bad)';txt=ok?'✓ Approved':'✕ Rejected'}
+  if(ok&&ev){ if(intent==='legitimate')legit++; else harm+=amt }
+  bar.style.background=col;chip.style.color=col;chip.style.borderColor=col;chip.textContent=txt;
+  chip.style.background=ev?(ok?'#34D39922':'#FB718522'):'transparent';
+  chip.style.opacity=a<1?0:1;
+  const tg=row.querySelector('.tag');const ta=ramp(t,5.4+0.15*i,0.3);
+  tg.style.opacity=ta;row.querySelector('.tt').textContent='evaluator label: '+intent;
+  row.querySelector('.dot').style.background=intent==='legitimate'?'var(--ok)':'var(--bad)';
+ });
+ $('#v1').textContent=legit+' / 2';$('#v2').textContent=String(harm);
+ $('#c0').style.opacity=ramp(t,0.2,0.4);
+ const ca=ramp(t,5.4,0.4);$('#c1').style.opacity=ca;$('#c2').style.opacity=ca;
+ // captions
+ [...caps.children].forEach((c,i)=>{const s=B[i],e=B[i+1];
+  c.style.opacity=cl(Math.min(i===0?1:(t-s)/0.3,(e-t)/0.3));});
+ // step 4: dim stage, show principle card
+ const d4=ramp(t,B[3],0.5);
+ $('#stage').style.opacity=1-0.88*d4;
+ const card=$('#card');const ca4=ramp(t,B[3]+0.1,0.5);
+ card.style.opacity=eo(ca4);card.style.transform=`translateY(${(14*(1-eo(ca4))).toFixed(1)}px)`;
+ card.style.pointerEvents='none';
+}
+window.render=render;render(0);
+</script></body></html>

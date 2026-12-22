@@ -28,14 +28,6 @@ function HashTitle({ paused }: { paused: boolean }) {
   return <span aria-hidden="true" className="hash">{text}</span>;
 }
 
-function BigLogo() {
-  return (
-    <svg className="biglogo" viewBox="0 0 16 18" aria-hidden="true">
-      <path fill="none" stroke="currentColor" strokeWidth="0.7" strokeLinejoin="round" d="M8 .8L15.2 4.9V13.1L8 17.2L.8 13.1V4.9ZM.8 4.9L8 9L15.2 4.9M8 9V17.2" />
-    </svg>
-  );
-}
-
 export default function Hero({ lang }: { lang: Lang }) {
   const t: Dict = T[lang];
   const ref = useRef<HTMLCanvasElement>(null);
@@ -57,7 +49,6 @@ export default function Hero({ lang }: { lang: Lang }) {
     <section className="hero">
       <div className="scene"><canvas ref={ref} aria-hidden="true" /></div>
       <div className="copy w">
-        <BigLogo />
         <h1 aria-label="Lucify"><HashTitle paused={still || rm} /></h1>
         <p className="sub">{t.sub}</p>
         <div className="acts">

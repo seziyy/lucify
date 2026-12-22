@@ -1,6 +1,5 @@
 import type { Lang } from "@/lib/types";
 import { homeHref } from "@/lib/i18n";
-import About from "./About";
 import Contact from "./Contact";
 import Header from "./Header";
 import Hero from "./Hero";
@@ -15,7 +14,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <Hero lang={lang} />
         <ProjectsSection lang={lang} />
         <Surec lang={lang} />
-        <About lang={lang} />
         <Contact lang={lang} />
       </main>
     </>

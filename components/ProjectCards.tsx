@@ -2,16 +2,17 @@ import Link from "next/link";
 import { T, homeHref, projectHref, type Dict } from "@/lib/i18n";
 import type { Lang, Project } from "@/lib/types";
 import FigureCanvas from "./FigureCanvas";
-import { AuthorTag, ProjectLinks } from "./parts";
+import { ProjectLinks } from "./parts";
 
 function Name({ p, lang }: { p: Project; lang: Lang }) {
   return <h3><Link className="name" href={projectHref(lang, p.id)}>{p.name}</Link></h3>;
 }
 function Facts({ p, lang }: { p: Project; lang: Lang }) {
-  const t: Dict = T[lang];
-  return <p className={"facts" + (p.winner ? " win" : "")}><span>{p.status ? p.status[lang] : t.status}</span><span>{p.year || t.year}</span></p>;
+  const status = p.status?.[lang];
+  if (!status && !p.year) return null;
+  return <p className={"facts" + (p.winner ? " win" : "")}>{status && <span>{status}</span>}{p.year && <span>{p.year}</span>}</p>;
 }
-const Stack = ({ p }: { p: Project }) => <p className="mono mut">{p.stack.join(", ")}</p>;
+const Stack = ({ p }: { p: Project }) => (p.stack?.length ? <p className="mono mut">{p.stack.join(", ")}</p> : null);
 
 function Crown({ label }: { label: string }) {
   return (
@@ -20,14 +21,24 @@ function Crown({ label }: { label: string }) {
   );
 }
 
+/** Card visual: the project GIF when there is one, otherwise the 3D figure. */
+function Visual({ p, seed }: { p: Project; seed?: number }) {
+  if (!p.gif) return <FigureCanvas fig={p.fig} by={p.by} seed={seed} />;
+  return (
+    <div className="view gif">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={p.gif} width={960} height={540} alt="" loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
 export function Featured({ p, lang, alt, seed }: { p: Project; lang: Lang; alt?: boolean; seed?: number }) {
   return (
     <article className={"big" + (alt ? " alt" : "")}>
       {p.winner && <Crown label={T[lang].winner} />}
-      <FigureCanvas fig={p.fig} by={p.by} seed={seed} />
+      <Visual p={p} seed={seed} />
       <div className="info">
         <Name p={p} lang={lang} />
-        <AuthorTag by={p.by} confirm={p.confirm} lang={lang} />
         <p>{p.text[lang]}</p>
         <Facts p={p} lang={lang} />
         <Stack p={p} />
@@ -41,10 +52,9 @@ export function Featured({ p, lang, alt, seed }: { p: Project; lang: Lang; alt?:
 export function Cell({ p, lang, seed }: { p: Project; lang: Lang; seed?: number }) {
   return (
     <li className="cell">
-      <FigureCanvas fig={p.fig} by={p.by} seed={seed} />
+      <Visual p={p} seed={seed} />
       <div className="info">
         <Name p={p} lang={lang} />
-        <AuthorTag by={p.by} confirm={p.confirm} lang={lang} />
         <p>{p.text[lang]}</p>
         <Facts p={p} lang={lang} />
         <Stack p={p} />

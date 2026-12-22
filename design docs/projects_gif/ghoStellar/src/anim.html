@@ -1,0 +1,130 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(SpaceGrotesk-Variable.ttf);font-weight:300 700}
+@font-face{font-family:IN;src:url(IBMPlexSans-400.woff);font-weight:100 500}
+@font-face{font-family:IN;src:url(IBMPlexSans-700.woff);font-weight:600 900}
+:root{--page:#050B12;--bg:#071018;--surf:#0B151F;--raise:#101B26;--bd:#26384A;--tx:#F8F5EA;--tx2:#A5B0BE;--mu:#6F7C8E;--pri:#FFA62B;--ptx:#07182F;--info:#86C5FF;--pos:#8FD6A8;--neg:#D98A7A;--warm:#1B180E;--infoc:#0E1C2A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:960px;height:540px;overflow:hidden;background:var(--page);font-family:IN,sans-serif;color:var(--tx)}
+.a{position:absolute}
+.h{font-family:SG,sans-serif}
+.phone{position:absolute;width:200px;height:264px;border:2px solid var(--bd);border-radius:26px;background:var(--bg);top:128px}
+.phone .lbl{position:absolute;top:-34px;left:0;width:100%;text-align:center;font:600 17px SG;color:var(--tx2)}
+.card{position:absolute;left:14px;right:14px;top:22px;bottom:22px;background:var(--surf);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.small{font:500 13px IN;color:var(--tx2)}
+.amt{font:700 30px SG;letter-spacing:-.5px;color:var(--tx)}
+.pill{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:99px;font:600 13px IN}
+.btn{position:absolute;left:14px;right:14px;bottom:14px;height:36px;border-radius:12px;background:var(--pri);color:var(--ptx);font:700 14px IN;text-align:center;line-height:36px}
+.vault{position:absolute;left:385px;top:128px;width:190px;height:264px;border:2px solid var(--bd);border-radius:20px;background:var(--infoc)}
+.pk{position:absolute;padding:7px 12px;border-radius:99px;font:700 13px IN;white-space:nowrap;background:var(--pri);color:var(--ptx)}
+.arrow{position:absolute;height:3px;background:var(--bd);top:259px}
+.cap{position:absolute;left:48px;right:48px;top:428px;font:600 23px SG;color:var(--tx)}
+.cap b{color:var(--pri)}
+</style></head><body>
+<!-- header -->
+<img id="mas" class="a" src="mascot.png" style="left:28px;top:14px;width:82px;height:82px">
+<div class="a h" style="left:116px;top:26px;font-size:30px;font-weight:700;letter-spacing:-.5px">ghoStellar</div>
+<div class="a" style="left:118px;top:64px;font:500 15px IN;color:var(--tx2)">Send a Stellar payment like sending a note.</div>
+<div id="step" class="a" style="right:36px;top:34px;font:600 14px IN;color:var(--tx2)"></div>
+
+<div id="diag">
+ <div class="phone" id="ps" style="left:72px"><div class="lbl">Sender</div>
+  <div class="card"><div class="small">New Cheque</div><div class="amt" id="amt" style="margin-top:6px">0.00</div><div class="small" style="margin-top:-2px">USDC</div>
+   <div class="small" style="margin-top:12px">Time-limited · set by sender</div>
+   <div id="spill" class="pill" style="background:#3A3628;color:var(--pri)">Draft</div></div>
+  <div class="btn" id="sbtn" style="display:none">Sign &amp; lock</div></div>
+
+ <div class="vault" id="vt"><div class="a h" style="left:0;top:-34px;width:100%;text-align:center;font-size:17px;font-weight:600;color:var(--tx2)">pay-escrow</div>
+  <div class="a small" style="left:0;top:20px;width:100%;text-align:center;color:var(--info)">Soroban contract</div>
+  <svg class="a" style="left:55px;top:62px" width="80" height="90" viewBox="0 0 80 90"><rect x="10" y="38" width="60" height="46" rx="10" fill="none" stroke="var(--info)" stroke-width="4"/><path id="shk" d="M22 38V26a18 18 0 0 1 36 0v12" fill="none" stroke="var(--info)" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="60" r="6" fill="var(--info)"/></svg>
+  <div class="a amt" id="vamt" style="left:0;top:166px;width:100%;text-align:center;font-size:26px">25.00 USDC</div>
+  <div class="a" id="vpill" style="left:0;top:210px;width:100%;text-align:center"><span class="pill" id="vp" style="margin:0;background:var(--raise);color:var(--tx2)">Empty</span></div></div>
+
+ <div class="phone" id="pr" style="left:688px"><div class="lbl">Recipient</div>
+  <div class="card"><div class="small">Incoming Cheque</div><div class="amt" id="ramt" style="margin-top:6px;color:var(--mu)">25.00</div><div class="small" style="margin-top:-2px">USDC</div>
+   <div id="rpill" class="pill" style="margin-top:14px;background:var(--raise);color:var(--tx2)">Waiting</div></div>
+  <div class="btn" id="rbtn" style="display:none">Claim</div></div>
+
+ <div class="arrow" id="a1" style="left:276px;width:100px"></div>
+ <div class="arrow" id="a2" style="left:590px;width:84px"></div>
+ <div class="pk" id="pk1">signed tx</div>
+ <div class="pk" id="pk2" style="background:var(--pos)">25.00 USDC</div>
+ <svg class="a" id="ref" style="left:150px;top:395px" width="640" height="30" viewBox="0 0 640 30"><path d="M470 2 C 470 26, 320 26, 320 26 S 170 26, 170 2" fill="none" stroke="var(--neg)" stroke-width="2.5" stroke-dasharray="7 6" transform="translate(-20 0)"/></svg>
+ <div class="a small" id="reft" style="left:0;width:960px;top:402px;text-align:center;color:var(--neg);font-weight:600;font-size:14px;display:none">unclaimed after expiry → refund to sender</div>
+</div>
+
+<div id="capw" class="cap"></div>
+
+<!-- principle -->
+<div id="fin" class="a" style="left:0;top:0;width:960px;height:540px;background:var(--page);opacity:0">
+ <img id="mas2" src="mascot.png" class="a" style="left:70px;top:110px;width:300px;height:300px">
+ <div class="a h" style="left:400px;top:96px;font-size:15px;font-weight:600;letter-spacing:2px;color:var(--pri)">DESIGN PRINCIPLE</div>
+ <div class="a h" style="left:400px;top:126px;font-size:46px;font-weight:700;letter-spacing:-1px;line-height:1.08">Non-custodial.<br>Your keys stay<br>on your device.</div>
+ <div class="a" style="left:400px;top:298px;width:500px;font:500 19px/1.45 IN;color:var(--tx2)">The backend only prepares unsigned transactions. You sign; the Soroban contract holds and releases the funds.</div>
+ <div class="a" style="left:400px;top:392px;padding:9px 16px;border:1px solid var(--bd);border-radius:99px;font:600 14px IN;color:var(--info);background:var(--infoc)">Stellar Testnet · mock anchor, no real funds</div>
+</div>
+<div id="note" class="a" style="right:20px;bottom:12px;font:500 12px IN;color:var(--mu)">Illustrative example</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const mix=(a,b,x)=>a+(b-a)*x;
+const CAPS=[[0,'<b>1 · Create</b> a time-limited Cheque'],[2.8,'<b>2 · Sign</b> on device — funds lock in the escrow contract'],[5.6,'<b>3 · Claim</b> — or refund after expiry']];
+function render(t){
+ // step text + caption
+ let ci=0;CAPS.forEach((c,i)=>{if(t>=c[0])ci=i});
+ $('capw').innerHTML=CAPS[ci][1];
+ const capIn=ez(p(t,CAPS[ci][0],CAPS[ci][0]+.4));
+ $('capw').style.opacity=t>=8.2?0:capIn;$('capw').style.transform=`translateY(${(1-capIn)*8}px)`;
+ $('step').textContent=t<8.2?`Step ${ci+1} / 3`:'';
+ // S1 amount count-up
+ const n=25*ez(p(t,.4,1.8));$('amt').textContent=n.toFixed(2);
+ // sender button / pill
+ const signing=t>=2.8&&t<3.9, locked=t>=3.9;
+ $('sbtn').style.display=(t>=1.9&&t<3.9)?'block':'none';
+ $('sbtn').style.transform=(t>=3.0&&t<3.3)?'scale(.95)':'scale(1)';
+ $('sbtn').textContent=signing?'Signing…':'Sign & lock';
+ const sp=$('spill');
+ sp.textContent=locked?'Locked':(signing?'Signing…':'Draft');
+ sp.style.background=locked?'#14301F':'#3A3628';sp.style.color=locked?'var(--pos)':'var(--pri)';
+ // packet 1 sender->vault
+ const k1=ez(p(t,3.3,4.3));
+ const pk1=$('pk1');pk1.style.left=mix(240,330,k1)+'px';pk1.style.top='240px';pk1.style.opacity=(t>=3.3&&t<4.4)?1:0;
+ $('a1').style.background=(t>=3.3&&t<4.5)?'var(--pri)':'var(--bd)';
+ // vault
+ const lk=t>=4.3;
+ $('vt').style.borderColor=lk&&t<6.4?'var(--info)':'var(--bd)';
+ $('vamt').style.opacity=lk?1:0.0;
+ const rel=t>=6.8;
+ $('vp').textContent=rel?'Released':(lk?'Locked':'Empty');
+ $('vp').style.background=rel?'#14301F':(lk?'#12304A':'var(--raise)');
+ $('vp').style.color=rel?'var(--pos)':(lk?'var(--info)':'var(--tx2)');
+ $('shk').setAttribute('d',rel?'M22 38V26a18 18 0 0 1 34-8':'M22 38V26a18 18 0 0 1 36 0v12');
+ // recipient
+ $('rbtn').style.display=(t>=5.7&&t<6.8)?'block':'none';
+ $('rbtn').style.transform=(t>=6.2&&t<6.5)?'scale(.95)':'scale(1)';
+ const claimed=t>=7.7;
+ $('rpill').textContent=claimed?'Claimed ✓':(t>=5.7?'Ready to claim':'Waiting');
+ $('rpill').style.background=claimed?'#14301F':(t>=5.7?'#3A3628':'var(--raise)');
+ $('rpill').style.color=claimed?'var(--pos)':(t>=5.7?'var(--pri)':'var(--tx2)');
+ $('ramt').style.opacity=t>=5.7?1:0;$('ramt').style.color=claimed?'var(--pos)':(t>=5.7?'var(--tx)':'var(--mu)');
+ // packet 2 vault->recipient
+ const k2=ez(p(t,6.8,7.7));
+ $('pk2').style.left=mix(590,660,k2)+'px';$('pk2').style.top='240px';$('pk2').style.opacity=(t>=6.8&&t<7.8)?1:0;
+ $('a2').style.background=(t>=6.8&&t<7.8)?'var(--pos)':'var(--bd)';
+ // refund branch
+ const rf=ez(p(t,5.9,6.5));
+ $('ref').style.display='none';
+ $('reft').style.display='block';$('reft').style.opacity=t>=5.6&&t<8.2?cl(p(t,5.6,6.1)):0;
+ // diagram fade at end
+ const f=ez(p(t,8.2,8.9));
+ $('diag').style.opacity=1-f;
+ $('fin').style.opacity=f;$('fin').style.pointerEvents='none';
+ $('mas').style.opacity=1-f;
+ $('mas2').style.transform=`translateY(${Math.sin(t*2.2)*5}px)`;
+ $('mas').style.transform=`translateY(${Math.sin(t*2.2)*3}px)`;
+ $('note').style.opacity=1;
+}
+render(0);
+</script></body></html>

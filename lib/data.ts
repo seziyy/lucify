@@ -1,12 +1,12 @@
-import type { PersonLink, Project } from "./types";
+import type { L10n, PersonLink, Project } from "./types";
 
 /**
  * All site content lives here. A new project is one new entry in PROJECTS.
- * Values in [brackets] are missing: they stay visible until Hale fills them in.
+ * A missing value is left out of its entry: the site shows no field for it. It appears once a value is added.
  */
 export const PROJECTS: Project[] = [
   {
-    id: "demonstra", name: "Demonstra", by: "both", featured: true, winner: true, fig: "layers",
+    id: "demonstra", name: "Demonstra", by: "both", featured: true, winner: true, fig: "layers", gif: "/projects/demonstra.gif",
     text: {
       tr: "Merkeziyetsiz uygulamanın ekranda gösterdiği ile arka planda yaptığı aynı mı, diye test eden Web3 geliştirici aracı.",
       en: "A Web3 developer tool that tests whether a dApp does behind the scenes what it shows on screen.",
@@ -14,7 +14,7 @@ export const PROJECTS: Project[] = [
     stack: ["Chromium", "EIP-1193", "EIP-6963"],
     status: { tr: "Monad Blitz Antalya birincisi", en: "First place, Monad Blitz Antalya" },
     year: "2026",
-    links: { demo: "[url]", github: "[url]" },
+    links: { demo: "https://demonstra.buraklabs.studio/", github: "https://github.com/buraksal52/demonstra" },
     note: { tr: ["Ekran katmanlara ayrılıyor", "Ölçülüyor"], en: ["The screen is split into layers", "Then measured"] },
     problem: {
       tr: "Bir dApp’in kullanıcıya gösterdiği arayüz ile arka planda gerçekleşen işlemler tutarsız olabilir. Bunu elle yakalamak zor.",
@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "lucid-ui", name: "LucidUI", by: "both", featured: true, fig: "layers",
+    id: "lucid-ui", name: "LucidUI", by: "both", featured: true, fig: "layers", gif: "/projects/lucid-ui.gif",
     text: {
       tr: "Yapay zekânın ürettiği arayüzleri deterministik ve açıklanabilir yöntemlerle değerlendiren yazılım ve akademik çalışma. Yargılamıyor, ışık tutuyor.",
       en: "Software and a research paper on evaluating AI-generated interfaces with deterministic, explainable methods. It doesn’t judge, it shines a light.",
@@ -61,14 +61,13 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "miv-blockspace", name: "MIV Blockspace", by: "both", featured: true, fig: "blocks",
+    id: "miv-blockspace", name: "MIV Blockspace", by: "both", featured: true, fig: "blocks", gif: "/projects/miv-blockspace.gif",
     text: {
       tr: "Monad ağı için açık kaynak izleme altyapısı. Spam MEV’i tespit ediyor, gas tabanı öneriyor ve metrikleri zincir üstü bir oracle ile paylaşıyor.",
       en: "Open-source monitoring for the Monad network. It detects spam MEV, recommends a gas floor and shares its metrics through an on-chain oracle.",
     },
     stack: ["Python", "FastAPI", "WebSocket", "SQLite", "React", "Vite", "Tailwind CSS", "Recharts", "Solidity", "Foundry"],
     status: { tr: "Monad Blitz Ankara V3 dördüncüsü", en: "Fourth place, Monad Blitz Ankara V3" },
-    contract: "Monad testnet [address]",
     links: { demo: "https://miv-blockspace-dashboard.vercel.app", github: "https://github.com/buraksal52/miv_blockspace" },
     note: { tr: ["Bloklar taranıyor", "Renkli olanlar spam"], en: ["Scanning blocks", "Colored ones are spam"] },
     problem: {
@@ -91,14 +90,14 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "veceth-agent", name: "VecEth Agent", by: "both", fig: "orbit",
+    id: "veceth-agent", name: "VecEth Agent", by: "both", fig: "orbit", gif: "/projects/veceth-agent.gif",
     text: {
       tr: "Otonom yapay zekâ ajanlarının harcama yetkisini ve finansal riskini kontrol etmeye yönelik araştırma ve deneysel yazılım.",
       en: "Research and experimental software on controlling the spending authority and financial risk of autonomous AI agents.",
     },
-    stack: ["[stack]"],
+    stack: ["Python", "FastAPI", "PyArrow", "React", "TypeScript", "Three.js"],
     status: { tr: "Araştırma ve deneysel mühendislik çalışması", en: "Research and experimental engineering" },
-    links: { github: "[url]" },
+    year: "2026",
     problem: {
       tr: "Riskli davranan bir ajanın harcama limitini düşürmek zararlı harcamayı azaltıyor mu? Bir saldırgan yanlış risk sinyaliyle meşru ödemeleri engelleyebilir mi?",
       en: "Does lowering the spending limit of a risky agent reduce harmful spending? Can an attacker block legitimate payments with false risk signals?",
@@ -117,26 +116,28 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "abc", name: "AB/C", by: "both", fig: "net",
+    id: "abc", name: "AB/C", by: "both", fig: "net", gif: "/projects/abc.gif",
     text: {
       tr: "Yapay zekâ ajanlarının deney tasarlamasını, insan değerlendirmesi toplamasını ve sonuçları analiz etmesini sağlayan ajan tabanlı yazılım.",
       en: "Agent-based software where AI agents design an experiment, collect human evaluations and analyze the results.",
     },
     stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Arc Testnet"],
-    links: { github: "[url]" },
+    year: "2026",
+    links: { github: "https://github.com/buraksal52/AB-C" },
     built: {
       tr: ["Dört ajan: Designer, Quality, Reward ve Analysis."],
       en: ["Four agents: Designer, Quality, Reward and Analysis."],
     },
   },
   {
-    id: "ghostellar", name: "ghoStellar", by: "both", fig: "vault",
+    id: "ghostellar", name: "ghoStellar", by: "both", fig: "vault", gif: "/projects/ghostellar.gif",
     text: {
       tr: "Türk lirası ve testnet USDC akışları için Stellar üzerinde P2P ödeme altyapısı. TL banka transferi demoda simüle ediliyor.",
       en: "A P2P payment layer on Stellar for Turkish lira and testnet USDC flows. The TL bank transfer is simulated in the demo.",
     },
     stack: ["Go", "Flutter", "Stellar", "Soroban"],
-    links: { github: "[url]" },
+    year: "2026",
+    links: { github: "https://github.com/buraksal52/ghoStellar" },
     built: {
       tr: ["Süresi dolabilen çekler.", "Ortak havuzlar.", "Escrow akıllı sözleşmesi."],
       en: ["Cheques that can expire.", "Shared pools.", "An escrow smart contract."],
@@ -144,11 +145,16 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-/** Lucify's email address. Empty while missing: the page then prints "[e-posta]" and hides the copy button. */
+/** Lucify's email address. Empty while missing: the contact block shows no address and no copy button. */
 export const EMAIL = "";
 
 export const PERSONAL: Record<"hale" | "omer", PersonLink[]> = {
-  hale: [{ name: "GitHub", url: "https://github.com/seziyy" }],
+  hale: [
+    { name: "GitHub", url: "https://github.com/seziyy" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/halesezinozorman/" },
+    { name: "Medium", url: "https://medium.com/@halesezin" },
+    { name: "X", url: "https://x.com/meowseziyy" },
+  ],
   // Ask Ömer before launch whether LinkedIn, Medium and X should be on the site.
   omer: [
     { name: "GitHub", url: "https://github.com/buraksal52" },
@@ -158,7 +164,10 @@ export const PERSONAL: Record<"hale" | "omer", PersonLink[]> = {
   ],
 };
 
-/** Photo paths under /public, e.g. "/people/hale.jpg". Empty shows the "[Fotoğraf]" slot. */
+/** Photo paths under /public, e.g. "/people/hale.jpg". Empty: no photo slot is shown. */
 export const PHOTO: Record<"hale" | "omer", string> = { hale: "", omer: "" };
+
+/** Why Lucify started, one or two sentences. Leave it out while missing: nothing is shown. */
+export const WHY_LUCIFY: L10n | undefined = undefined;
 
 export const getProject = (id: string) => PROJECTS.find((p) => p.id === id);

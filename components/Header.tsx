@@ -3,11 +3,8 @@ import { T, homeHref, type Dict } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 
 function Logo() {
-  return (
-    <svg viewBox="0 0 16 18" aria-hidden="true">
-      <path fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" d="M8 .8L15.2 4.9V13.1L8 17.2L.8 13.1V4.9ZM.8 4.9L8 9L15.2 4.9M8 9V17.2" />
-    </svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/logo.png" alt="" width={28} height={28} />;
 }
 
 /** `alt` is the same page in the other language. */
